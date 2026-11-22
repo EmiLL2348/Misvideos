@@ -19,7 +19,7 @@ import { Pista, PistaContext } from "./ui";
 const guion = guionJson as Guion;
 const CARPETA = guion.carpeta ?? "audio";
 
-export type DowneyProps = { manifiesto: Manifiesto | null; subtitulos: boolean; pista: Pista };
+export type DowneyProps = { manifiesto: Manifiesto | null; subtitulos: boolean; pista: Pista; escenas?: Record<string, React.FC> };
 
 const ESCENAS: Record<string, React.FC> = { s1: Escena1, s2: Escena2, s3: Escena3, s4: Escena4, s5: Escena5, s6: Escena6, s7: Escena7, s8: Escena8, s9: Escena9, s10: Escena10 };
 
@@ -68,7 +68,7 @@ const Empuje: React.FC<{ dur: number; children: React.ReactNode }> = ({ dur, chi
   return <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "50% 45%" }}>{children}</AbsoluteFill>;
 };
 
-export const Downey: React.FC<DowneyProps> = ({ manifiesto, subtitulos, pista }) => {
+export const Downey: React.FC<DowneyProps> = ({ manifiesto, subtitulos, pista, escenas = ESCENAS }) => {
   const tl = useMemo(() => timelineDowney(manifiesto), [manifiesto]);
   const ini = (id: string) => tl.escenas.find((x) => x.id === id)!.inicioF;
   const fin = (id: string) => {
@@ -114,7 +114,7 @@ export const Downey: React.FC<DowneyProps> = ({ manifiesto, subtitulos, pista })
       <TimelineContext.Provider value={tl}>
         <AbsoluteFill style={{ background: "#000" }}>
           {tl.escenas.map((e) => {
-            const Comp = ESCENAS[e.id];
+            const Comp = escenas[e.id];
             return (
               <Sequence key={e.id} from={e.inicioF} durationInFrames={e.durF} name={`${e.id} · ${e.titulo}`}>
                 <Empuje dur={e.durF}>

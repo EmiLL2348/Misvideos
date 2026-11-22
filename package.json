@@ -18,14 +18,18 @@
     "render:downey": "remotion render src/index.ts Downey out/downey-recluso-p50522.mp4 --codec=h264 --crf=17 --x264-preset=slow --pixel-format=yuv420p"
   },
   "dependencies": {
+    "@react-three/fiber": "9.8.2",
     "@remotion/cli": "4.0.543",
     "@remotion/google-fonts": "4.0.543",
+    "@remotion/three": "4.0.543",
     "react": "19.1.0",
     "react-dom": "19.1.0",
-    "remotion": "4.0.543"
+    "remotion": "4.0.543",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@types/react": "19.1.8",
+    "@types/three": "0.187.0",
     "typescript": "5.8.3"
   }
 }

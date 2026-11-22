@@ -3,6 +3,7 @@ import { AuraVideo } from "./AuraVideo";
 import { CuerpoExtremo, CuerpoProps, calcularMetadatosCuerpo } from "./cuerpo/CuerpoExtremo";
 import { calcularTimeline } from "./cuerpo/timeline";
 import { Downey, DowneyProps, metadatosDowney, timelineDowney } from "./downey/Downey";
+import { Downey3D } from "./downey3d/Downey3D";
 import { Stallone, StalloneProps, metadatosStallone, timelineStallone } from "./stallone/Stallone";
 
 export const RemotionRoot: React.FC = () => {
@@ -40,6 +41,16 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="Downey"
         component={Downey}
+        durationInFrames={timelineDowney(null).totalF}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{ manifiesto: null, subtitulos: true, pista: "mezcla" } satisfies DowneyProps}
+        calculateMetadata={metadatosDowney}
+      />
+      <Composition
+        id="Downey3D"
+        component={Downey3D}
         durationInFrames={timelineDowney(null).totalF}
         fps={30}
         width={1920}

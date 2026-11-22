@@ -13,7 +13,7 @@ const REJA_X = 560;
 const REJA_ANCHO = 800;
 
 /** Fallo de señal: franjas desplazadas en rojo/cian y destello. */
-const Glitch: React.FC<{ en: number }> = ({ en }) => {
+export const Glitch: React.FC<{ en: number }> = ({ en }) => {
   const f = useCurrentFrame();
   const d = f - en;
   if (d < -6 || d > 6) return null;
