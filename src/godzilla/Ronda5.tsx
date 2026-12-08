@@ -229,11 +229,16 @@ export const Ronda5: React.FC = () => {
       <Indicador ronda={5} />
       <Tarjetas ronda={5} etiquetas={["Lancha en el muelle", "Metro", "Rampa hacia la colina"]} valida={3} aparece={r.aparece} marca={r.marca} sale={r.enl - 10} />
       <Cuenta desde={r.cuenta} />
-      <Detalle x={96} y={600} w={500} h={320} titulo="DETALLE · RAMPA" desde={sale3 + 20} hasta={r.enl - 12} vista="-110 -215 220 140">
+      <Detalle x={96} y={600} w={500} h={320} titulo="DETALLE · RAMPA" desde={sale3 + 20} hasta={r.enl - 12} vista="-140 -238 280 178">
         <rect x={-200} y={-300} width={400} height={300} fill="#E9B48C" />
-        <path d="M-200,-40 L200,-150 L200,0 L-200,0 Z" fill={C.concreto} />
-        <path d="M-200,-80 L200,-190" stroke="#3B3440" strokeWidth={3} />
-        <Avatar id={3} x={0} y={-95} escala={0.62} vista="perfil" pose={marchaAv(d3 * 6, { correr: true, suelo: (x) => -(x - d3 * 6) * 0.275 })} expr="decidido" sombra={false} />
+        <g transform="rotate(-15 0 -95)">
+          <rect x={-300} y={-95} width={600} height={200} fill={C.concreto} />
+          <path d="M-300,-150 L300,-150" stroke="#3B3440" strokeWidth={3} />
+          {[-240, -120, 0, 120, 240].map((x) => (
+            <line key={x} x1={x - ((d3 * 6 * 0.62) % 120)} y1={-150} x2={x - ((d3 * 6 * 0.62) % 120)} y2={-95} stroke={C.concretoOscuro} strokeWidth={4} />
+          ))}
+          <Avatar id={3} x={0} y={-95} escala={0.62} vista="perfil" pose={marchaAv(d3 * 6, { correr: true })} expr="decidido" sombra={false} />
+        </g>
       </Detalle>
       <Efecto archivo="agua" en={0} vol={0.4} dur={400} />
       <Efecto archivo="disolver" en={r.rev} vol={0.35} />
