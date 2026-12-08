@@ -1,0 +1,255 @@
+GUION Y PROMPT PARA CLAUDE — ¿SOBREVIVIRÍAS A GODZILLA?
+Video horizontal 2D • Cinco decisiones • Duración objetivo: 3 minutos 30 segundos
+Preparado el 8 de diciembre de 2026.
+
+INSTRUCCIÓN PARA USAR ESTE ARCHIVO
+Adjunta este archivo a Claude y escribe: “Produce la animación siguiendo este documento completo. El guion y la dirección están aprobados; empieza a trabajar con estas especificaciones y resuelve las decisiones menores sin pedirme confirmación”.
+
+======================================================================
+PROMPT DE PRODUCCIÓN PARA CLAUDE
+======================================================================
+
+Actúa como director de animación 2D, ilustrador, editor de sonido y realizador de un video de entretenimiento para YouTube. Quiero que produzcas el video descrito aquí, con su narración y sus cinco retos. No te limites a volver a proponer la idea ni a resumir este documento.
+
+1. OBJETIVO, PÚBLICO Y ENTREGA
+
+Título: “¿Sobrevivirías a GODZILLA? Tienes 5 segundos para elegir”.
+Nicho creativo: acertijos visuales de supervivencia ficticia, monstruos gigantes y aventuras de decisiones para adolescentes y público general. El público de diseño son adolescentes y jóvenes; es una hipótesis creativa que habrá que probar, no una afirmación sobre la edad de los espectadores actuales.
+
+Es una historia que se juega mentalmente. El espectador elige 1, 2 o 3 en cada ronda y descubre la consecuencia. No necesita pulsar botones. Cada ronda tiene UNA opción válida para la situación mostrada. Hay CINCO rondas en total, no cinco respuestas dentro de cada ronda.
+
+Formato: 16:9, composición a 1920 × 1080, objetivo 30 fps y 210 segundos. Admite ajustar algunos segundos por respiración de la voz, manteniendo una duración de aproximadamente 3:20–3:40. No estires el video con imágenes inmóviles para alcanzar un tiempo arbitrario.
+
+Si tienes un entorno de animación y exportación, entrega un MP4 H.264 con audio AAC, además del proyecto editable. Si tu entorno solo permite Artifacts, produce una animación HTML/SVG/Canvas reproducible con línea de tiempo determinista y los recursos disponibles. Usa Motion si está disponible y resulta apropiado. Informa con precisión de qué archivos lograste generar; una previsualización HTML no equivale a un MP4 exportado.
+
+Si no puedes sintetizar voz en tu entorno, entrega también la locución separada por segmentos, con sus marcas de tiempo, lista para un sintetizador de español latino. No sustituyas la voz por pitidos ni presentes una animación muda como video terminado. Una voz del navegador sirve para previsualizar; verifica que el audio esté realmente incorporado al archivo exportado.
+
+2. GANCHO Y REGLAS DE RITMO
+
+El primer fotograma ya muestra una amenaza comprensible: el pie de Godzilla se aproxima a una avenida y tres destinos están numerados. No abras con pantalla negra, logotipo, presentación del canal, biografía del monstruo o un saludo.
+
+Primeros tres segundos: impacto visual y “¡Godzilla ya está aquí!”. Las opciones de la primera ronda aparecen antes del segundo diez. La primera respuesta se revela hacia el segundo quince. El espectador debe experimentar el juego antes de escuchar todas sus reglas.
+
+Los cortes de los primeros diez segundos pueden durar 1–2 segundos, pero el plano donde se leen las opciones debe ser estable. Nunca sacrifiques la comprensión por velocidad. Cuando comience la cuenta, conserva las tres opciones visibles durante CINCO segundos completos.
+
+Después de la primera ronda, explica brevemente que hay cinco decisiones y que se cuentan aciertos. Aunque alguien falle, puede seguir jugando. No finjas que conocemos su elección. Usa “Si elegiste el dos…” y nunca “Elegiste el dos”.
+
+En cada reto: presentar peligro → mostrar destinos y pistas → permitir elegir → cinco segundos de cuenta → mostrar consecuencias → explicar la pista → continuar la evacuación. La cámara puede acercarse a la pista durante la explicación, nunca inventarla después de la elección.
+
+No afirmes que “solo el 1 % sobrevive”, que “nadie pasa este reto” ni otros porcentajes sin datos. La tensión sale de lo que se ve y de las decisiones.
+
+3. VERSIÓN DE GODZILLA Y COHERENCIA DEL PERSONAJE
+
+Usa una interpretación ilustrada 2D del Godzilla del MonsterVerse con aspecto de 2019, de Godzilla: King of the Monsters. Mantén esa versión durante todo el video.
+
+Diseño: cuerpo enorme y robusto, postura bípeda, cabeza relativamente pequeña, cuello potente, piel gris carbón con textura de escamas y roca, brazos fuertes, patas gruesas, cola larga y pesada que nace de la pelvis y placas dorsales grandes e irregulares. Antes del aliento atómico, muestra energía azul en sus placas y después un haz azul-blanco que sale de la boca.
+
+No mezcles esta versión con Shin Godzilla, Godzilla de 1998, Minus One o Godzilla Evolved de energía rosa. No agregues alas, cuernos nuevos, brazos adicionales, rayos por la cola o ataques inventados. La altura de trabajo puede ser aproximadamente 120 metros para mantener la escala visual; no hace falta narrar medidas.
+
+En esta historia Godzilla atraviesa la ciudad y causa peligros por su tamaño. No persigue deliberadamente a una persona diminuta de un escondite a otro ni se agacha a buscarla dentro de un armario. La amenaza puede ser un pie, escombros, su cola, el aliento atómico y el desplazamiento del agua en el puerto.
+
+El brillo azul anticipa un ataque en NUESTRA ESCENA. No inventes un tiempo oficial de carga de cinco segundos ni lo presentes como una regla infalible de todas las películas. Tampoco afirmes que una pared, un autobús o una lámina detienen su aliento atómico.
+
+Las rutas, el orden de los eventos y los resultados de los acertijos son ficción original. El video debe leerse como un reto animado, no como instrucciones comprobadas para una emergencia real.
+
+4. DIRECCIÓN DE ARTE, PERSONAJES Y GEOGRAFÍA
+
+Estética: cómic de aventura con ilustración 2D cuidada, proporciones humanas creíbles, contornos limpios, sombras por planos, perspectiva consistente y materiales diferenciados. Busco realismo dentro del dibujo, no imagen fotorrealista ni apariencia de presentación corporativa.
+
+Color: ciudad costera ficticia al atardecer. Cielo melocotón y violeta, edificios en azul petróleo, luces de emergencia ámbar, energía de Godzilla azul eléctrico. Saturación viva con contraste suficiente para reconocer a los personajes y leer los números. El ambiente conserva la misma hora y dirección de luz durante todo el recorrido.
+
+Tres avatares adultos de proporciones naturales demuestran las posibilidades:
+1: hombre joven, cabello oscuro corto, chaqueta turquesa y pantalón gris.
+2: mujer joven, cabello oscuro recogido, chaqueta mostaza y pantalón azul oscuro.
+3: hombre joven, cabello rizado corto, chaqueta violeta y pantalón negro.
+
+Fija sus rostros, peinados, ropa y proporciones. Cada avatar conserva su número. Todos tienen dos brazos, dos piernas y extremidades anatómicamente coherentes. Pueden tener caras expresivas y bien dibujadas sin primeros planos de manos o sincronización labial compleja.
+
+Los tres avatares representan alternativas de una SIMULACIÓN, no tres personas que mueren y resucitan. En cada ronda, presenta brevemente las tres posibilidades. En las rutas incorrectas, corta antes de un impacto sobre el cuerpo y marca la ruta como descartada. Mantén un indicador discreto “SIMULACIÓN · RONDA X/5”. El recorrido principal continúa por la ruta válida. Nadie reaparece desde debajo de escombros.
+
+Los planos generales muestran a Godzilla mucho mayor que los edificios comunes y a las personas diminutas respecto a él. Para leer los avatares, usa acercamientos o paneles separados identificados como detalles. No dibujes a una persona de cinco pisos de altura junto a su pie por necesidad de encuadre.
+
+Orden espacial: avenida portuaria → patio lateral → terminal de pasajeros → corredor de servicios → bulevar junto al puerto → rampa hacia una colina y punto de evacuación. Los cambios de lugar se muestran con cortes de enlace breves y movimiento de los avatares; no teletransportes edificios o personas.
+
+5. GUION Y STORYBOARD
+
+La locución entre comillas es el texto hablado. Las instrucciones visuales, números de apartado y anotaciones no se narran. Ajusta el tiempo dentro de cada bloque al ritmo real de la voz.
+
+RONDA 1 — EL PRIMER PASO | 00:00–00:35 | RESPUESTA: 2
+
+00:00–00:03. Plano bajo de un pie enorme avanzando, corte a vista amplia. Golpe grave y vibración breve de cámara. Voz activa, urgente y clara:
+“¡Godzilla ya está aquí!”
+
+00:03–00:10. Muestra tres alternativas con números grandes: 1 AUTOBÚS, 2 PATIO LATERAL, 3 PASARELA. El autobús está en la avenida y la pasarela la cruza. El patio está retirado de la avenida, fuera del volumen del pie y sin objetos elevados encima. Las tres opciones y su relación con la trayectoria deben ser visibles.
+“Un paso va a destruir esta avenida. Uno: autobús. Dos: patio lateral. Tres: pasarela. ¡Elige!”
+
+00:10–00:15. Cuenta 5, 4, 3, 2, 1. Mantén el pie aproximándose, sin hacerlo flotar inmóvil en el aire. Usa un breve ralentizado declarado por el lenguaje visual de la simulación, conservando un movimiento continuo.
+
+00:15–00:25. El pie cae en la avenida. El autobús queda aplastado; los apoyos de la pasarela ceden. El patio permanece fuera del impacto mostrado. Cortar antes de cualquier daño corporal.
+“¡El dos! El autobús estaba bajo su pie. La pasarela cruzaba la misma avenida. En el patio quedaste fuera de ese paso.”
+
+00:25–00:35. Respuesta verde 2; rutas 1 y 3 descartadas. Los colores de acierto aparecen solamente después de la cuenta. Enlace hacia la terminal.
+“Si acertaste, suma un punto. Quedan cuatro decisiones. Si fallaste, sigue jugando: cuenta tus aciertos. Ahora necesitas salir del puerto.”
+
+RONDA 2 — EL TECHO QUE NO AGUANTA | 00:35–01:15 | RESPUESTA: 3
+
+00:35–00:49. Interior de una terminal con cubierta acristalada. Un paso distante sacude lámparas y levanta polvo de un marco. Opciones: 1 ASCENSOR, 2 PUENTE DE CRISTAL, 3 ESCALERA INTERIOR. Pistas previas: luces del ascensor fallan, cristal del puente ya agrietado, escalera de concreto íntegra con salida abierta visible al fondo.
+“Llegas a la terminal. El suelo vuelve a temblar. Uno: subir en ascensor. Dos: cruzar el puente de cristal. Tres: bajar por la escalera interior. Mira las luces. Mira el techo. Tienes cinco segundos.”
+
+00:49–00:54. Cuenta completa, mismo plano estable o paneles fijos. No resaltes la escalera en verde.
+
+00:54–01:09. El suministro eléctrico falla y el ascensor queda detenido; el puente acristalado se rompe. La escalera lleva al corredor de servicios y el avatar 3 sale. No asegures que el ascensor cae ni lo muestres atravesando el suelo.
+“¡El tres! El ascensor perdió la energía y el cristal ya estaba fracturado. La escalera seguía conectada con la salida. En esta escena, esa era tu ruta. ¿Viste las grietas antes de elegir?”
+
+01:09–01:15. Silencio musical breve, se percibe zumbido azul en el exterior. Cámara sale del corredor hacia una vista de la calle.
+“Eso fue un paso. Lo que está cargando ahora es mucho peor.”
+
+RONDA 3 — NO ES FUEGO | 01:15–01:55 | RESPUESTA: 1
+
+01:15–01:29. Plano breve de las placas azules cargándose, seguido de vista elevada de la calle. Godzilla orienta la cabeza hacia una avenida vacía de fondo. Tres rutas: 1 SALIDA LATERAL, 2 DETRÁS DEL CAMIÓN, 3 CORRER POR LA AVENIDA. El camión está dentro de la avenida a la que apunta. La salida lateral conecta, ANTES del disparo, con otra manzana fuera del corredor hacia el que está orientada la boca.
+“Sus placas se están iluminando. Godzilla prepara el aliento atómico. Uno: salir por el corredor lateral. Dos: cubrirte detrás del camión. Tres: correr por la avenida frente a él. Elige antes de que dispare.”
+
+01:29–01:34. Cuenta completa. El brillo aumenta gradualmente; el haz todavía no sale. Los avatares están preparados en su punto de decisión.
+
+01:34–01:49. El avatar 1 completa el desplazamiento fuera de la línea de tiro ANTES del ataque. El haz sale de la boca y recorre la avenida ya mostrada. Daño ambiental en el camión y la avenida. No hagas que el humano esquive el haz en pleno vuelo ni que el camión funcione como escudo.
+“¡El uno! Saliste de su línea de tiro antes del ataque. El camión no era un escudo y correr delante del rayo no te ayudaba. La pista era hacia dónde estaba apuntando, no qué tan rápido corrías.”
+
+01:49–01:55. Godzilla cambia su orientación hacia el puerto, lo cual hace desplazarse su cola sobre el siguiente bulevar. Mostrar conexión corporal de cola y cadera.
+“La calle se despejó. Pero todavía no cruces.”
+
+RONDA 4 — LA COLA TAMBIÉN CUENTA | 01:55–02:35 | RESPUESTA: 2
+
+01:55–02:09. Desde un cruce lateral protegido, se ve a Godzilla girar. Su cola se aproxima al bulevar. Opciones de ACCIÓN: 1 CRUZAR AHORA, 2 ESPERAR A QUE PASE, 3 SUBIR AL POSTE. El poste está en el recorrido de la cola. El punto donde espera el avatar 2 está en el cruce lateral, fuera del alcance mostrado. Muestra la continuidad del movimiento, no una flecha que dé la solución automáticamente.
+“Ya viste pasar sus piernas y la salida está enfrente. Uno: cruzar ahora. Dos: esperar a que termine de pasar. Tres: subir al poste para evitar el golpe. Fíjate en lo que viene detrás. ¡Elige!”
+
+02:09–02:14. Cuenta de cinco segundos. La cola mantiene un avance reconocible y continuo.
+
+02:14–02:29. La cola barre el bulevar y derriba el poste. No impacta al avatar 2, que espera fuera del recorrido. Tras pasar TODA la cola y quedar libre la calle, 2 cruza hacia el enlace de evacuación. Las opciones 1 y 3 se descartan antes de daño sobre personas.
+“¡El dos! Habías visto sus piernas, pero faltaba la cola. Cruzar antes te metía en el barrido. El poste tampoco quedaba fuera. Esperaste a que pasara completa y después cruzaste. Esta vez importaba cuándo moverte.”
+
+02:29–02:35. Vista de puerto: Godzilla entra al agua, el nivel sube contra las defensas del muelle. Cámara señala tres conexiones de salida.
+“Falta una decisión. Y el peligro ahora viene del agua.”
+
+RONDA 5 — LA SALIDA ENGAÑOSA | 02:35–03:15 | RESPUESTA: 3
+
+02:35–02:49. Godzilla está entrando al puerto. Se ve oleaje creciente en ESTA ESCENA, sin presentarlo como fenómeno obligatorio en todas sus apariciones. Opciones: 1 LANCHA EN EL MUELLE, 2 METRO, 3 RAMPA HACIA LA COLINA. Pistas: embarcación pequeña se sacude junto al muelle, agua ya baja por las escaleras del metro, rampa continua y despejada termina en punto de evacuación elevado con un vehículo de rescate esperando. No usar una falsa señal verde para ocultar información imprescindible.
+“Godzilla vuelve al mar y el agua invade el puerto. Uno: alcanzar la lancha. Dos: bajar al metro. Tres: subir por la rampa hacia la colina. Dos caminos parecen rápidos. Solo uno sigue fuera del agua. Última elección.”
+
+02:49–02:54. Cuenta final de cinco segundos, música contenida y un pulso por segundo.
+
+02:54–03:09. El oleaje golpea la lancha y el agua sigue entrando al metro. El avatar 3 llega al punto elevado a través de la rampa que se mostró completa. No hacer subir instantáneamente cientos de metros ni rescatar personajes con un vehículo que aparece de la nada.
+“¡El tres! La lancha seguía dentro del puerto y el metro ya se inundaba. La rampa te alejaba del agua hasta el punto de evacuación. Si elegiste el tres, te salvaste en esta última ronda.”
+
+03:09–03:15. Plano ancho de los avatares de simulación en zona elevada; Godzilla queda lejos, parcialmente dentro del mar. Resolución visual clara, ciudad y costa con la misma orientación.
+“Llegaste. Ahora cuenta tus aciertos.”
+
+CIERRE | 03:15–03:30
+
+Tarjeta de resultados que se lee en pocos segundos: 0–1 NECESITAS OTRO INTENTO; 2–3 DETECTASTE VARIAS PISTAS; 4 BUEN OBSERVADOR; 5 PERFECTO. No llamar “superviviente real” al espectador ni afirmar que se midió su inteligencia.
+
+Locución:
+“Cinco de cinco: no se te escapó ninguna pista. Cuatro: buen ojo. Tres o menos: ya sabes qué revisar en el próximo intento. ¿Cuántas acertaste? ¿Y qué monstruo debería aparecer en el siguiente reto?”
+
+Cerrar con un golpe musical breve y una silueta lejana de Godzilla, sin una introducción extra ni créditos largos. El llamado a comentar solo se utiliza si la configuración y las funciones del video lo permiten.
+
+6. VOZ, MÚSICA, EFECTOS Y TEXTOS
+
+Voz: español latino natural, preferentemente es-MX o latino neutro. Voz adulta joven, clara, con curiosidad y urgencia. Primeros segundos: energía alta y sorpresa creíble, sin gritar ni usar voz de caricatura infantil. Después: tensión con cambios naturales de intención. Pronunciación sugerida de Godzilla: “Godzíla”. No imites la voz de un actor, personaje o creador real.
+
+Ritmo de referencia: arranque aproximadamente 165–175 palabras por minuto; resto alrededor de 150–165, ajustado a una lectura inteligible. La duración efectiva se comprueba con el audio sintetizado. Si una frase no cabe, amplía ligeramente el plano o simplifica una frase redundante sin borrar la pista. No aceleres una voz hasta volverla robótica.
+
+Cuenta regresiva: cinco segundos reales con numeración 5–4–3–2–1. Evita narración nueva durante la cuenta. Un pulso por segundo, sin solapar cinco voces con la música.
+
+Diseño sonoro: pisadas con graves, vibración de cristales, metal, zumbido del aliento, barrido de cola y agua. Usa sonidos originales o con licencia adecuada. Un rugido diseñado para el video puede sugerir la masa del monstruo; no extraigas el rugido ni la música de una película. Evita saturación, clipping y una explosión idéntica en todas las rondas.
+
+Música: tensión aventurera y percusión contenida. Debe bajar bajo la voz. Orientación de mezcla: música unos 12–18 dB por debajo de la locución mientras se habla, con ajuste por escucha. Objetivo práctico para el archivo final: cerca de −14 LUFS integrados y picos reales no mayores de −1 dBTP; son metas de mezcla, no requisitos obligatorios de YouTube.
+
+Pantalla: números 1, 2 y 3 grandes, texto breve en español, tipografía sans serif gruesa, márgenes seguros de al menos 5 %. En 1080p, rótulos principales aproximadamente 56–72 px. Las opciones no cambian de posición durante la cuenta. Si hay subtítulos, dos líneas como máximo y sin tapar las pistas.
+
+Al resolver, marca la válida en verde y las incorrectas con cruz y texto. No dependas solamente del color. No muestres aciertos antes de tiempo. No crees un marcador automático que afirme saber las elecciones del espectador: los aciertos se cuentan mentalmente.
+
+Luces y efectos: polvo, chispas puntuales, reflejos azules sobre superficies cercanas y vibraciones breves de cámara motivadas por impactos. Mantén pistas y textos legibles. Sin luces estroboscópicas, confeti, destellos permanentes o cámaras temblando durante toda la cuenta.
+
+7. PREVENCIÓN DE ERRORES VISUALES
+
+Esta sección es un requisito de producción, no una frase decorativa como “hazlo sin errores”. Construye los elementos de modo que se puedan verificar y corregir por separado.
+
+• Usa capas y activos independientes: cielo, edificios, suelo, Godzilla, extremidades, cola, avatares, vehículos, partículas y rótulos.
+• Mantén inventario de objetos por plano con ID, posición, escala, orientación, punto de apoyo y orden de profundidad. Cada objeto conserva su identidad hasta que salga o se destruya de manera visible.
+• Define un model sheet de Godzilla y otro de los tres avatares. Reutiliza sus formas base para evitar cambios de diseño entre planos.
+• Pies apoyados al terminar cada paso, ruedas tocando suelo, cimientos apoyados, cola unida al cuerpo. No hagas levitar vehículos, postes, edificios o mobiliario.
+• La cola rota desde la pelvis y conserva volumen. Brazos y piernas giran desde sus articulaciones; no se estiran como goma.
+• Al caminar, coordina apoyo del pie y desplazamiento del cuerpo. Reduce complejidad antes de producir patinaje sobre el suelo o miembros cruzados.
+• Un cuerpo no atraviesa una pared, un vehículo ni a otro personaje. Los objetos de primer plano ocultan correctamente los de atrás.
+• Cada fragmento de escombro sale del objeto que se rompe, sigue una trayectoria descendente y termina al tocar suelo o salir de cuadro. No conviertas ventanas en coches ni vehículos en edificios.
+• La destrucción conserva su estado. Un puente destruido no se recompone en el siguiente plano; el camión quemado no reaparece nuevo.
+• El aliento sale de la boca, hacia la zona establecida antes del disparo. No cruza cuerpos o edificios sin una consecuencia visual coherente.
+• Ni cámaras, zooms o perspectivas cambian el tamaño real de un objeto dentro del mismo espacio. Usa cortes y detalles para mostrar simultáneamente escala y legibilidad.
+• No cambies de lado el mar durante la evacuación. Mantén un esquema simple de geografía y dirección de marcha.
+• Crea rótulos como texto de edición o de código, no como letras deformadas dentro de una imagen generada. Revisa tildes y legibilidad.
+• La pista de cada ronda debe existir ANTES del temporizador y ser visible sin pausar. El resultado debe corresponder al número anunciado.
+• No resuelvas una ronda con un objeto, poder, rescate o amenaza que no se mostró previamente.
+
+Si trabajas con código, usa grupos SVG o sprites con transformaciones independientes y una línea de tiempo maestra en segundos. Evita movimiento aleatorio por cuadro, salvo partículas con semilla fija. Pausar, reproducir y saltar a una escena deben conservar el mismo resultado. Separa la composición visual del texto y del audio para poder corregir una capa sin rehacer la escena completa.
+
+8. COMPROBACIÓN Y ENTREGABLES
+
+Trabaja con estas decisiones ya fijadas. Haz tú la revisión interna y corrige antes de presentar:
+
+1) Cinco rondas, tres opciones cada una; respuestas exactas: 2, 3, 1, 2, 3.
+2) Primera opción antes de diez segundos y primera respuesta alrededor del segundo quince.
+3) Cinco cuentas completas de cinco segundos; no revelan antes la respuesta.
+4) Mismo diseño de Godzilla, mismos avatares, escala, costa e iluminación.
+5) Todas las pistas preceden a las respuestas y justifican lo mostrado.
+6) Sin objetos fusionados, apoyos imposibles, extremidades extra, teletransportes o destrucción que se revierte.
+7) Narración latinoamericana inteligible, sin cortes de palabras, y música que no la tapa.
+8) Si hay exportación, comprobar reproducción de principio a fin, resolución, relación de aspecto, duración, sincronía y presencia de audio. Si no puedes verificar algo, indícalo sin afirmar que lo comprobaste.
+
+Entrega, según tus capacidades reales:
+• Video final o previsualización reproducible claramente identificada.
+• Proyecto editable y recursos originales usados.
+• Locución segmentada y subtítulos SRT si puedes generarlos con el tiempo real del audio.
+• Un resumen muy breve de qué quedó terminado y qué requiere una herramienta externa.
+
+No produzcas todavía el Short. No añadas rondas, nuevas versiones de Godzilla, cameos o explicaciones enciclopédicas.
+
+======================================================================
+NOTAS DE INVESTIGACIÓN PARA EL CREADOR — NO NARRAR
+======================================================================
+
+POSICIONAMIENTO Y GANCHO
+La propuesta une un personaje reconocible con una mecánica de acertijo visual que existe en otros videos. El ejemplo de ShazFrames “Which Shelter Would You Choose to Survive a MASSIVE Tsunami?” aparece con unos 1.57 millones de vistas en un rastreador externo y dura 38 segundos. Es evidencia de interés en un Short comparable; no demuestra por sí sola demanda para un video horizontal largo ni edades de audiencia.
+https://digitalcreators.jp/en/channel/en/UCOdsLKdGFiMlrrW9vWJoFOQ/popular-videos/
+
+Existe además “How to Survive a Godzilla Attack”, publicado en 2022; la búsqueda consultada lo muestra con aproximadamente 237 mil vistas acumuladas. Es un antecedente del tema, no una prueba de viralidad actual. Este guion no reproduce sus escenas ni su texto.
+https://www.youtube.com/watch?v=6CrvF7j3xkY
+
+La elección de empezar jugando, mostrar pronto la consecuencia y explicar después es una decisión editorial para este piloto. YouTube recomienda que los primeros 30 segundos cumplan la expectativa del título y la miniatura, y probar distintos comienzos; no establece una fórmula universal que garantice retención.
+https://support.google.com/youtube/answer/9314415
+
+REFERENCIAS DEL PERSONAJE
+Ficha oficial de Godzilla: King of the Monsters (2019):
+https://godzilla.com/blogs/movies/godzilla-king-of-monsters
+Clip oficial de Warner Bros. sobre el aliento atómico de Godzilla:
+https://www.youtube.com/watch?v=Pv-CCTqMhds
+Referencia especializada para comparar diseños del MonsterVerse:
+https://wikizilla.org/wiki/Godzilla_(Monsterverse)
+Referencia oficial del diseño de energía magenta de 2024, que NO se mezcla con el elegido:
+https://godzilla.com/en-gb/blogs/news/godzilla-x-kong-heat-ray-breath-godzilla-rc-figure
+
+ALCANCE DE CLAUDE
+La documentación consultada describe Motion como animación construida con código y exportación MP4; su disponibilidad depende del plan y del entorno. No se presupone que la cuenta del usuario tenga esa función, ni que incluya síntesis de voz.
+https://support.claude.com/en/articles/17454997-get-started-with-claude-motion
+
+PUBLICACIÓN Y MONETIZACIÓN
+El guion se desarrolla con intención de público adolescente/general. La clasificación final depende del contenido y de a quién va dirigido el video terminado. Animación no equivale automáticamente a “creado para niños”, y escribir “13+” tampoco decide la clasificación. Si el video se dirige intencionalmente también a niños, hay que revisar la categoría de audiencia mixta.
+https://support.google.com/youtube/answer/9528076?hl=es
+
+La IA no excluye por sí sola la monetización. YouTube evalúa originalidad y valor del contenido, y restringe contenido repetitivo o producido en masa. No se promete monetización de este video ni del canal.
+https://support.google.com/youtube/answer/1311392
+
+Mencionar “Godzilla” solo al principio y dibujarlo de nuevo no elimina los posibles derechos sobre el personaje. Una adaptación puede seguir siendo una obra derivada; no se presenta este guion como licencia ni como garantía de uso comercial. No usar material de películas reduce la reutilización directa, pero no resuelve por sí solo todos los derechos. Esto no impide preparar el guion solicitado.
+https://support.google.com/youtube/answer/2797466
+
+Para una animación claramente fantástica, YouTube distingue el contenido sintético irreal del que puede confundirse con un hecho real. Revisar la declaración que corresponda al acabado final, especialmente si se incorporan personas o lugares reales de apariencia convincente.
+https://blog.google/intl/en-mena/product-updates/connect-communicate/how-were-helping-creators-disclose-altered-or-synthetic-content/
