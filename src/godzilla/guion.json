@@ -1,6 +1,6 @@
 {
   "voz": "es-MX-JorgeNeural",
-  "velocidad": "+4%",
+  "velocidad": "+15%",
   "tono": "+0Hz",
   "carpeta": "audio/godzilla",
   "lufs": -16,
@@ -8,52 +8,182 @@
   "salida": 0.3,
   "pantallaFinal": 0,
   "escenas": [
-    { "id": "r1a", "ronda": 1, "fase": "gancho", "min": 3, "velocidad": "+10%", "titulo": "Gancho",
+    {
+      "id": "r1a",
+      "ronda": 1,
+      "fase": "gancho",
+      "min": 2.4,
+      "velocidad": "+22%",
+      "titulo": "Gancho",
       "texto": "¡Godzilla ya está aquí!",
-      "textoVoz": "¡Godzíla ya está aquí!" },
-    { "id": "r1b", "ronda": 1, "fase": "opciones", "min": 7, "velocidad": "+10%", "titulo": "R1 · opciones",
-      "texto": "Un paso va a destruir esta avenida. Uno: autobús. Dos: patio lateral. Tres: pasarela. ¡Elige!" },
-    { "id": "c1", "ronda": 1, "fase": "cuenta", "cuenta": true, "titulo": "R1 · cuenta" },
-    { "id": "r1c", "ronda": 1, "fase": "revela", "min": 10, "titulo": "R1 · respuesta",
-      "texto": "¡El dos! El autobús estaba bajo su pie. La pasarela cruzaba la misma avenida. En el patio quedaste fuera de ese paso." },
-    { "id": "r1d", "ronda": 1, "fase": "enlace", "min": 10, "titulo": "R1 · enlace",
-      "texto": "Si acertaste, suma un punto. Quedan cuatro decisiones. Si fallaste, sigue jugando: cuenta tus aciertos. Ahora necesitas salir del puerto." },
-
-    { "id": "r2a", "ronda": 2, "fase": "opciones", "min": 14, "titulo": "R2 · opciones",
-      "texto": "Llegas a la terminal. El suelo vuelve a temblar. Uno: subir en ascensor. Dos: cruzar el puente de cristal. Tres: bajar por la escalera interior. Mira las luces. Mira el techo. Tienes cinco segundos." },
-    { "id": "c2", "ronda": 2, "fase": "cuenta", "cuenta": true, "titulo": "R2 · cuenta" },
-    { "id": "r2b", "ronda": 2, "fase": "revela", "min": 15, "titulo": "R2 · respuesta",
-      "texto": "¡El tres! El ascensor perdió la energía y el cristal ya estaba fracturado. La escalera seguía conectada con la salida. En esta escena, esa era tu ruta. ¿Viste las grietas antes de elegir?" },
-    { "id": "r2c", "ronda": 2, "fase": "enlace", "min": 6, "titulo": "R2 · enlace",
-      "texto": "Eso fue un paso. Lo que está cargando ahora es mucho peor." },
-
-    { "id": "r3a", "ronda": 3, "fase": "opciones", "min": 14, "titulo": "R3 · opciones",
-      "texto": "Sus placas se están iluminando. Godzilla prepara el aliento atómico. Uno: salir por el corredor lateral. Dos: cubrirte detrás del camión. Tres: correr por la avenida frente a él. Elige antes de que dispare.",
-      "textoVoz": "Sus placas se están iluminando. Godzíla prepara el aliento atómico. Uno: salir por el corredor lateral. Dos: cubrirte detrás del camión. Tres: correr por la avenida frente a él. Elige antes de que dispare." },
-    { "id": "c3", "ronda": 3, "fase": "cuenta", "cuenta": true, "titulo": "R3 · cuenta" },
-    { "id": "r3b", "ronda": 3, "fase": "revela", "min": 15, "titulo": "R3 · respuesta",
-      "texto": "¡El uno! Saliste de su línea de tiro antes del ataque. El camión no era un escudo y correr delante del rayo no te ayudaba. La pista era hacia dónde estaba apuntando, no qué tan rápido corrías." },
-    { "id": "r3c", "ronda": 3, "fase": "enlace", "min": 6, "titulo": "R3 · enlace",
-      "texto": "La calle se despejó. Pero todavía no cruces." },
-
-    { "id": "r4a", "ronda": 4, "fase": "opciones", "min": 14, "titulo": "R4 · opciones",
-      "texto": "Ya viste pasar sus piernas y la salida está enfrente. Uno: cruzar ahora. Dos: esperar a que termine de pasar. Tres: subir al poste para evitar el golpe. Fíjate en lo que viene detrás. ¡Elige!" },
-    { "id": "c4", "ronda": 4, "fase": "cuenta", "cuenta": true, "titulo": "R4 · cuenta" },
-    { "id": "r4b", "ronda": 4, "fase": "revela", "min": 15, "titulo": "R4 · respuesta",
-      "texto": "¡El dos! Habías visto sus piernas, pero faltaba la cola. Cruzar antes te metía en el barrido. El poste tampoco quedaba fuera. Esperaste a que pasara completa y después cruzaste. Esta vez importaba cuándo moverte." },
-    { "id": "r4c", "ronda": 4, "fase": "enlace", "min": 6, "titulo": "R4 · enlace",
-      "texto": "Falta una decisión. Y el peligro ahora viene del agua." },
-
-    { "id": "r5a", "ronda": 5, "fase": "opciones", "min": 14, "titulo": "R5 · opciones",
-      "texto": "Godzilla vuelve al mar y el agua invade el puerto. Uno: alcanzar la lancha. Dos: bajar al metro. Tres: subir por la rampa hacia la colina. Dos caminos parecen rápidos. Solo uno sigue fuera del agua. Última elección.",
-      "textoVoz": "Godzíla vuelve al mar y el agua invade el puerto. Uno: alcanzar la lancha. Dos: bajar al metro. Tres: subir por la rampa hacia la colina. Dos caminos parecen rápidos. Solo uno sigue fuera del agua. Última elección." },
-    { "id": "c5", "ronda": 5, "fase": "cuenta", "cuenta": true, "titulo": "R5 · cuenta" },
-    { "id": "r5b", "ronda": 5, "fase": "revela", "min": 15, "titulo": "R5 · respuesta",
-      "texto": "¡El tres! La lancha seguía dentro del puerto y el metro ya se inundaba. La rampa te alejaba del agua hasta el punto de evacuación. Si elegiste el tres, te salvaste en esta última ronda." },
-    { "id": "r5c", "ronda": 5, "fase": "enlace", "min": 6, "titulo": "R5 · enlace",
-      "texto": "Llegaste. Ahora cuenta tus aciertos." },
-
-    { "id": "fin", "ronda": 6, "fase": "cierre", "min": 15, "salidaExtra": 2.5, "titulo": "Cierre",
-      "texto": "Cinco de cinco: no se te escapó ninguna pista. Cuatro: buen ojo. Tres o menos: ya sabes qué revisar en el próximo intento. ¿Cuántas acertaste? ¿Y qué monstruo debería aparecer en el siguiente reto?" }
+      "textoVoz": "¡Godzíla ya está aquí!"
+    },
+    {
+      "id": "r1b",
+      "ronda": 1,
+      "fase": "opciones",
+      "min": 6.5,
+      "velocidad": "+22%",
+      "titulo": "R1 · opciones",
+      "texto": "Un paso va a destruir esta avenida. Uno, autobús. Dos, patio lateral. Tres, pasarela. ¡Elige!"
+    },
+    {
+      "id": "c1",
+      "ronda": 1,
+      "fase": "cuenta",
+      "cuenta": true,
+      "titulo": "R1 · cuenta"
+    },
+    {
+      "id": "r1c",
+      "ronda": 1,
+      "fase": "revela",
+      "min": 9,
+      "titulo": "R1 · respuesta",
+      "texto": "¡El dos! El autobús estaba bajo su pie. La pasarela cruzaba la misma avenida. En el patio quedaste fuera de ese paso."
+    },
+    {
+      "id": "r1d",
+      "ronda": 1,
+      "fase": "enlace",
+      "min": 10,
+      "titulo": "R1 · enlace",
+      "texto": "Si acertaste, suma un punto. Quedan cuatro decisiones. Si fallaste, sigue jugando: cuenta tus aciertos. Ahora necesitas salir del puerto."
+    },
+    {
+      "id": "r2a",
+      "ronda": 2,
+      "fase": "opciones",
+      "min": 14,
+      "titulo": "R2 · opciones",
+      "texto": "Llegas a la terminal. El suelo vuelve a temblar. Uno, subir en ascensor. Dos, cruzar el puente de cristal. Tres, bajar por la escalera interior. Mira las luces. Mira el techo. Tienes cinco segundos."
+    },
+    {
+      "id": "c2",
+      "ronda": 2,
+      "fase": "cuenta",
+      "cuenta": true,
+      "titulo": "R2 · cuenta"
+    },
+    {
+      "id": "r2b",
+      "ronda": 2,
+      "fase": "revela",
+      "min": 13,
+      "titulo": "R2 · respuesta",
+      "texto": "¡El tres! El ascensor perdió la energía y el cristal ya estaba fracturado. La escalera seguía conectada con la salida. En esta escena, esa era tu ruta. ¿Viste las grietas antes de elegir?"
+    },
+    {
+      "id": "r2c",
+      "ronda": 2,
+      "fase": "enlace",
+      "min": 5,
+      "titulo": "R2 · enlace",
+      "texto": "Eso fue un paso. Lo que está cargando ahora es mucho peor."
+    },
+    {
+      "id": "r3a",
+      "ronda": 3,
+      "fase": "opciones",
+      "min": 14,
+      "titulo": "R3 · opciones",
+      "texto": "Sus placas se están iluminando. Godzilla prepara el aliento atómico. Uno, salir por el corredor lateral. Dos, cubrirte detrás del camión. Tres, correr por la avenida frente a él. Elige antes de que dispare.",
+      "textoVoz": "Sus placas se están iluminando. Godzíla prepara el aliento atómico. Uno, salir por el corredor lateral. Dos, cubrirte detrás del camión. Tres, correr por la avenida frente a él. Elige antes de que dispare."
+    },
+    {
+      "id": "c3",
+      "ronda": 3,
+      "fase": "cuenta",
+      "cuenta": true,
+      "titulo": "R3 · cuenta"
+    },
+    {
+      "id": "r3b",
+      "ronda": 3,
+      "fase": "revela",
+      "min": 13,
+      "titulo": "R3 · respuesta",
+      "texto": "¡El uno! Saliste de su línea de tiro antes del ataque. El camión no era un escudo y correr delante del rayo no te ayudaba. La pista era hacia dónde estaba apuntando, no qué tan rápido corrías."
+    },
+    {
+      "id": "r3c",
+      "ronda": 3,
+      "fase": "enlace",
+      "min": 5,
+      "titulo": "R3 · enlace",
+      "texto": "La calle se despejó. Pero todavía no cruces."
+    },
+    {
+      "id": "r4a",
+      "ronda": 4,
+      "fase": "opciones",
+      "min": 14,
+      "titulo": "R4 · opciones",
+      "texto": "Ya viste pasar sus piernas y la salida está enfrente. Uno, cruzar ahora. Dos, esperar a que termine de pasar. Tres, subir al poste para evitar el golpe. Fíjate en lo que viene detrás. ¡Elige!"
+    },
+    {
+      "id": "c4",
+      "ronda": 4,
+      "fase": "cuenta",
+      "cuenta": true,
+      "titulo": "R4 · cuenta"
+    },
+    {
+      "id": "r4b",
+      "ronda": 4,
+      "fase": "revela",
+      "min": 13,
+      "titulo": "R4 · respuesta",
+      "texto": "¡El dos! Habías visto sus piernas, pero faltaba la cola. Cruzar antes te metía en el barrido. El poste tampoco quedaba fuera. Esperaste a que pasara completa y después cruzaste. Esta vez importaba cuándo moverte."
+    },
+    {
+      "id": "r4c",
+      "ronda": 4,
+      "fase": "enlace",
+      "min": 5,
+      "titulo": "R4 · enlace",
+      "texto": "Falta una decisión. Y el peligro ahora viene del agua."
+    },
+    {
+      "id": "r5a",
+      "ronda": 5,
+      "fase": "opciones",
+      "min": 14,
+      "titulo": "R5 · opciones",
+      "texto": "Godzilla vuelve al mar y el agua invade el puerto. Uno, alcanzar la lancha. Dos, bajar al metro. Tres, subir por la rampa hacia la colina. Dos caminos parecen rápidos. Solo uno sigue fuera del agua. Última elección.",
+      "textoVoz": "Godzíla vuelve al mar y el agua invade el puerto. Uno, alcanzar la lancha. Dos, bajar al metro. Tres, subir por la rampa hacia la colina. Dos caminos parecen rápidos. Solo uno sigue fuera del agua. Última elección."
+    },
+    {
+      "id": "c5",
+      "ronda": 5,
+      "fase": "cuenta",
+      "cuenta": true,
+      "titulo": "R5 · cuenta"
+    },
+    {
+      "id": "r5b",
+      "ronda": 5,
+      "fase": "revela",
+      "min": 13,
+      "titulo": "R5 · respuesta",
+      "texto": "¡El tres! La lancha seguía dentro del puerto y el metro ya se inundaba. La rampa te alejaba del agua hasta el punto de evacuación. Si elegiste el tres, te salvaste en esta última ronda."
+    },
+    {
+      "id": "r5c",
+      "ronda": 5,
+      "fase": "enlace",
+      "min": 5,
+      "titulo": "R5 · enlace",
+      "texto": "Llegaste. Ahora cuenta tus aciertos."
+    },
+    {
+      "id": "fin",
+      "ronda": 6,
+      "fase": "cierre",
+      "min": 15,
+      "salidaExtra": 1.5,
+      "titulo": "Cierre",
+      "texto": "Cinco de cinco: no se te escapó ninguna pista. Cuatro: buen ojo. Tres o menos: ya sabes qué revisar en el próximo intento. ¿Cuántas acertaste? ¿Y qué monstruo debería aparecer en el siguiente reto?"
+    }
   ]
 }
