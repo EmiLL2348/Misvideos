@@ -47,50 +47,78 @@ jobs:
             # escenas en 3D (Three.js): WebGL por software (SwiftShader) en el runner sin GPU
             flags: --crf=17 --x264-preset=slow --pixel-format=yuv420p --gl=swangle --concurrency=4 --timeout=120000
             timeout: 300
+            # el 3D tarda ~2 h: solo se renderiza a mano o con "[3d]" en el mensaje del commit
+            bajoDemanda: true
+          - id: DowneyShort
+            output: downey-short-vertical.mp4
+            artifact: downey-short-vertical
+            guion: src/downey/guion.json
+            manifiesto: public/audio/downey/voz.json
+            flags: --crf=18 --x264-preset=slow --pixel-format=yuv420p
     steps:
+      - name: Decide if this video renders
+        id: decidir
+        env:
+          MENSAJE: ${{ github.event.head_commit.message }}
+          BAJO_DEMANDA: ${{ matrix.bajoDemanda }}
+          EVENTO: ${{ github.event_name }}
+        run: |
+          if [ "$BAJO_DEMANDA" = "true" ] && [ "$EVENTO" != "workflow_dispatch" ] && ! printf '%s' "$MENSAJE" | grep -q "\[3d\]"; then
+            echo "hacer=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "hacer=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Checkout
+        if: ${{ steps.decidir.outputs.hacer == 'true' }}
         uses: actions/checkout@v4
 
       - name: Setup Node.js
+        if: ${{ steps.decidir.outputs.hacer == 'true' }}
         uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
 
       - name: Setup Python
+        if: ${{ steps.decidir.outputs.hacer == 'true' }}
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
 
       - name: Install edge-tts
+        if: ${{ steps.decidir.outputs.hacer == 'true' }}
         run: pip install edge-tts mutagen
 
       - name: Install system dependencies for Chrome
+        if: ${{ steps.decidir.outputs.hacer == 'true' }}
         run: |
           sudo apt-get update
           sudo apt-get install -y libnss3 libdbus-1-3 libatk1.0-0 libgbm-dev libasound2t64 libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 libxdamage1 libatk-bridge2.0-0 libpango-1.0-0 libcairo2 libcups2
 
       - name: Install dependencies
+        if: ${{ steps.decidir.outputs.hacer == 'true' }}
         run: npm ci
 
       - name: Generate narration (edge-tts)
-        if: ${{ matrix.guion != '' }}
+        if: ${{ steps.decidir.outputs.hacer == 'true' && (matrix.guion != '') }}
         run: |
           python scripts/generar-voz.py ${{ matrix.guion }}
           test -f ${{ matrix.manifiesto }}
 
       - name: Render video
+        if: ${{ steps.decidir.outputs.hacer == 'true' }}
         run: npx remotion render src/index.ts ${{ matrix.id }} out/${{ matrix.output }} --codec=h264 ${{ matrix.flags }}
 
       - name: Render separate audio stems (voz, música, efectos)
-        if: ${{ matrix.pistas }}
+        if: ${{ steps.decidir.outputs.hacer == 'true' && (matrix.pistas) }}
         run: |
           for p in voz musica efectos; do
             npx remotion render src/index.ts ${{ matrix.id }} out/pistas/$p.wav --codec=wav --props="{\"pista\":\"$p\"}"
           done
 
       - name: Upload audio stems
-        if: ${{ matrix.pistas }}
+        if: ${{ steps.decidir.outputs.hacer == 'true' && (matrix.pistas) }}
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}-pistas
@@ -98,6 +126,7 @@ jobs:
           if-no-files-found: error
 
       - name: Upload MP4 artifact
+        if: ${{ steps.decidir.outputs.hacer == 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}

@@ -3,11 +3,11 @@ import { AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame
 import { D, F_CIFRA, F_CITA, clampI, miles, prog, rebote } from "./estilo";
 
 /** Pista que se está exportando (mezcla completa o una sola pista para separarlas). */
-export type Pista = "mezcla" | "voz" | "musica" | "efectos";
+export type Pista = "mezcla" | "voz" | "musica" | "efectos" | "sinmusica";
 export const PistaContext = createContext<Pista>("mezcla");
 export const usarPista = (tipo: "voz" | "musica" | "efectos") => {
   const p = useContext(PistaContext);
-  return p === "mezcla" || p === tipo;
+  return p === "mezcla" || p === tipo || (p === "sinmusica" && tipo !== "musica");
 };
 
 /** Efecto de sonido sincronizado con un fotograma, a volumen discreto. */

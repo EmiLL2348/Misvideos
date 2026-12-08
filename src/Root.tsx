@@ -4,6 +4,7 @@ import { CuerpoExtremo, CuerpoProps, calcularMetadatosCuerpo } from "./cuerpo/Cu
 import { calcularTimeline } from "./cuerpo/timeline";
 import { Downey, DowneyProps, metadatosDowney, timelineDowney } from "./downey/Downey";
 import { Downey3D } from "./downey3d/Downey3D";
+import { DowneyShort, ShortProps, metadatosShort } from "./downey/DowneyShort";
 import { Stallone, StalloneProps, metadatosStallone, timelineStallone } from "./stallone/Stallone";
 
 export const RemotionRoot: React.FC = () => {
@@ -57,6 +58,16 @@ export const RemotionRoot: React.FC = () => {
         height={1080}
         defaultProps={{ manifiesto: null, subtitulos: true, pista: "mezcla" } satisfies DowneyProps}
         calculateMetadata={metadatosDowney}
+      />
+      <Composition
+        id="DowneyShort"
+        component={DowneyShort}
+        durationInFrames={1500}
+        fps={30}
+        width={1080}
+        height={1920}
+        defaultProps={{ manifiesto: null } satisfies ShortProps}
+        calculateMetadata={metadatosShort}
       />
     </>
   );

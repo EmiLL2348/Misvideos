@@ -76,7 +76,7 @@ export const Downey: React.FC<DowneyProps> = ({ manifiesto, subtitulos, pista, e
     return e.inicioF + e.durF;
   };
   const total = tl.totalF;
-  const conVoz = pista === "mezcla" || pista === "voz";
+  const conVoz = pista === "mezcla" || pista === "voz" || pista === "sinmusica";
   const conMusica = pista === "mezcla" || pista === "musica";
   const X = 15; // medio fundido cruzado (1 s en total) centrado en el corte
 
