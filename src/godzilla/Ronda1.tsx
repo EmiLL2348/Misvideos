@@ -170,7 +170,7 @@ export const Ronda1: React.FC = () => {
             ))}
           </Camara>
         </svg>
-        <Efecto archivo="pisada" en={0} vol={0.9} />
+        <Efecto archivo="pisada" en={0} vol={0.75} />
         <Efecto archivo="temblor" en={0} vol={0.5} />
       </AbsoluteFill>
     );
@@ -334,7 +334,7 @@ export const Ronda1: React.FC = () => {
       ) : null}
       {/* audio de la ronda */}
       <Efecto archivo="temblor" en={corteC + 10} vol={0.25} />
-      <Efecto archivo="pisada" en={impacto} vol={1} />
+      <Efecto archivo="pisada" en={impacto} vol={0.75} />
       <Efecto archivo="metal" en={impacto + 2} vol={0.6} />
       <Efecto archivo="derrumbe" en={impacto + 6} vol={0.5} />
       <Efecto archivo="disolver" en={r.rev} vol={0.35} />

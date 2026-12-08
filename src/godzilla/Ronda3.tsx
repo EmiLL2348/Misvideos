@@ -204,7 +204,7 @@ export const Ronda3: React.FC = () => {
       <Efecto archivo="zumbido" en={corte} vol={0.45} dur={r.rev - corte + 40} />
       <Efecto archivo="disolver" en={r.rev} vol={0.35} />
       <Efecto archivo="pasos" en={sale1} vol={0.35} />
-      <Efecto archivo="aliento" en={disparo - 4} vol={0.9} dur={120} />
+      <Efecto archivo="aliento" en={disparo - 4} vol={0.7} dur={120} />
       <Efecto archivo="explosion" en={disparo + 10} vol={0.7} />
       <Efecto archivo="marca" en={r.marca} vol={0.5} />
     </AbsoluteFill>
