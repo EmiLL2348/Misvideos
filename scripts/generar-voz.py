@@ -10,6 +10,8 @@ ajustar la duración de cada escena y sincronizar las animaciones.
 
 En el guion: "voz", "velocidad" (p. ej. "-4%"), "tono" (p. ej. "-6Hz") y
 "carpeta" (p. ej. "audio/stallone"; por defecto "audio").
+Cada escena puede llevar su propia "velocidad"; las escenas con "cuenta": true
+(cuentas regresivas sin voz) se saltan.
 
 Uso:
   pip install edge-tts mutagen
@@ -99,10 +101,13 @@ async def generar(ruta_guion: Path):
     manifiesto = {"voz": voz, "velocidad": velocidad, "tono": tono, "escenas": {}}
     total = 0.0
     for e in guion["escenas"]:
+        if e.get("cuenta") or not (e.get("textoVoz") or e.get("texto")):
+            continue  # cuentas regresivas y tramos sin narración
         destino = salida / f"voz-{e['id']}.mp3"
         texto = e.get("textoVoz") or e["texto"]
         print(f"[{e['id']}] {e['titulo']} → {destino.relative_to(RAIZ)}")
-        palabras = await con_reintentos(texto, voz, velocidad, tono, destino)
+        vel = os.environ.get("VOZ_VELOCIDAD") or e.get("velocidad") or velocidad
+        palabras = await con_reintentos(texto, voz, vel, tono, destino)
         if guion.get("lufs") is not None:
             normalizar(destino, guion["lufs"])
         duracion = round(MP3(destino).info.length, 3)

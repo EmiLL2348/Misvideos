@@ -49,6 +49,14 @@ jobs:
             timeout: 300
             # el 3D tarda ~2 h: solo se renderiza a mano o con "[3d]" en el mensaje del commit
             bajoDemanda: true
+          - id: Godzilla
+            output: sobrevivirias-a-godzilla.mp4
+            artifact: sobrevivirias-a-godzilla
+            guion: src/godzilla/guion.json
+            manifiesto: public/audio/godzilla/voz.json
+            flags: --crf=18 --x264-preset=slow --pixel-format=yuv420p --audio-codec=aac
+            pistas: true
+            godzilla: true
           - id: DowneyShort
             output: downey-short-vertical.mp4
             artifact: downey-short-vertical
@@ -109,6 +117,32 @@ jobs:
       - name: Render video
         if: ${{ steps.decidir.outputs.hacer == 'true' }}
         run: npx remotion render src/index.ts ${{ matrix.id }} out/${{ matrix.output }} --codec=h264 ${{ matrix.flags }}
+
+      - name: Loudness (-14 LUFS, -1 dBTP), checks and voice-over files (Godzilla)
+        if: ${{ steps.decidir.outputs.hacer == 'true' && (matrix.godzilla) }}
+        run: |
+          f=out/${{ matrix.output }}
+          ffmpeg -y -loglevel error -i "$f" -c:v copy -af loudnorm=I=-14:TP=-1:LRA=11 -c:a aac -b:a 192k -ar 48000 out/norm.mp4
+          mv out/norm.mp4 "$f"
+          python scripts/subtitulos-godzilla.py
+          cp "$f" out/godzilla/
+          {
+            echo "# Comprobación del MP4"
+            ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,display_aspect_ratio -show_entries format=duration -of default=nw=1 "$f"
+            echo "# Sonoridad final"
+            ffmpeg -hide_banner -nostats -i "$f" -af ebur128=peak=true -f null - 2>&1 | tail -12
+          } | tee out/godzilla/comprobacion.txt
+          ffprobe -v error -select_streams a -show_entries stream=codec_type -of csv=p=0 "$f" | grep -q audio
+          # decodifica el archivo completo de principio a fin (falla si está dañado)
+          ffmpeg -v error -i "$f" -f null - 
+
+      - name: Upload Godzilla deliverables (MP4, SRT, locución, comprobación)
+        if: ${{ steps.decidir.outputs.hacer == 'true' && (matrix.godzilla) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}-entregables
+          path: out/godzilla/
+          if-no-files-found: error
 
       - name: Render separate audio stems (voz, música, efectos)
         if: ${{ steps.decidir.outputs.hacer == 'true' && (matrix.pistas) }}

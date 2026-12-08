@@ -5,6 +5,9 @@ import { calcularTimeline } from "./cuerpo/timeline";
 import { Downey, DowneyProps, metadatosDowney, timelineDowney } from "./downey/Downey";
 import { Downey3D } from "./downey3d/Downey3D";
 import { DowneyShort, ShortProps, metadatosShort } from "./downey/DowneyShort";
+import { ModelSheet } from "./godzilla/ModelSheet";
+import { GodzillaProps, GodzillaVideo, metadatosGodzilla } from "./godzilla/GodzillaVideo";
+import { calcularTiempo } from "./godzilla/tiempo";
 import { Stallone, StalloneProps, metadatosStallone, timelineStallone } from "./stallone/Stallone";
 
 export const RemotionRoot: React.FC = () => {
@@ -69,6 +72,18 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ manifiesto: null } satisfies ShortProps}
         calculateMetadata={metadatosShort}
       />
+      <Composition
+        id="Godzilla"
+        component={GodzillaVideo}
+        // la duración real se calcula con el audio de la narración (calculateMetadata)
+        durationInFrames={calcularTiempo(null).totalF}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{ manifiesto: null, subtitulos: true, pista: "mezcla" } satisfies GodzillaProps}
+        calculateMetadata={metadatosGodzilla}
+      />
+      <Composition id="GodzillaModelSheet" component={ModelSheet} durationInFrames={90} fps={30} width={1920} height={1080} />
     </>
   );
 };

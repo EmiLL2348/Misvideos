@@ -8,6 +8,7 @@ Videos generados con [Remotion](https://www.remotion.dev/).
 | `CuerpoExtremo` | 1920×1080 · 30 fps · ~2:45 (según la narración) | `src/cuerpo/` |
 | `Stallone` | 1920×1080 · 30 fps · ~3:20 (según la narración) | `src/stallone/` |
 | `Downey` | 1920×1080 · 30 fps · ~3:00 (según la narración) | `src/downey/` |
+| `Godzilla` | 1920×1080 · 30 fps · ~3:30 (según la narración) | `src/godzilla/` |
 
 ## ¿Cuánto aguanta tu cuerpo? (`CuerpoExtremo`)
 
@@ -58,6 +59,16 @@ La música ambiental y los efectos (`whoosh`, `tic`) se sintetizan con
 - Voz `es-ES-AlvaroNeural` normalizada a −16 LUFS.
 - Música original por bloques (`scripts/generar-audio-downey.py`): misterio → tensión → silencio + esperanza → épica → oscuro. Fundidos cruzados de 1 s en los cortes y bajada de −12 dB bajo la voz.
 - Fotogramas de control por escena en `control/downey/`. GitHub Actions también exporta la voz, la música y los efectos en pistas separadas (artifact `downey-recluso-p50522-pistas`).
+
+## ¿Sobrevivirías a GODZILLA? (`Godzilla`)
+
+- Guion y dirección: [`guiones/godzilla-guion-largo.txt`](guiones/godzilla-guion-largo.txt) · locución por tramos en `src/godzilla/guion.json`
+- Cinco rondas con tres opciones; respuestas **2, 3, 1, 2, 3**. Cada ronda: peligro → destinos y pistas → cuenta de **5 s exactos** (sin narración, un pulso por segundo, la acción sigue en cámara lenta) → consecuencias → explicación → enlace.
+- Línea de tiempo maestra en `src/godzilla/tiempo.ts`: cada tramo dura `max(min, voz)`, así que la duración final sale del audio real.
+- Model sheets reutilizados en todos los planos: `Godzilla.tsx` (interpretación 2D del diseño de 2019; cinemática inversa en piernas, cola por segmentos desde la pelvis, brillo azul que recorre las placas de la cola al cuello) y `Avatares.tsx` (1 turquesa, 2 mostaza, 3 violeta; marcha sin patinar). Vista previa: composición `GodzillaModelSheet`.
+- Las alternativas descartadas se disuelven en píxeles de simulación **antes** del impacto; la destrucción no se revierte; partículas y escombros con semilla fija.
+- Música y efectos originales sintetizados: `npm run audio:godzilla` (`scripts/generar-audio-godzilla.py`).
+- GitHub Actions genera la voz (`es-MX-JorgeNeural`), renderiza, normaliza el MP4 a −14 LUFS / −1 dBTP, comprueba resolución, duración y audio, y publica `sobrevivirias-a-godzilla-entregables` (MP4, `subtitulos.srt`, `locucion.md`, `comprobacion.txt`) y las pistas separadas.
 
 ## Comandos
 
