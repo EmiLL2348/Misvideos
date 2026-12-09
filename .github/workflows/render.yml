@@ -9,6 +9,8 @@ jobs:
     name: Render ${{ matrix.id }}
     runs-on: ubuntu-latest
     timeout-minutes: ${{ matrix.timeout || 60 }}
+    permissions:
+      contents: write
     strategy:
       fail-fast: false
       matrix:
@@ -143,6 +145,17 @@ jobs:
           name: ${{ matrix.artifact }}-entregables
           path: out/godzilla/
           if-no-files-found: error
+
+      - name: Save Godzilla deliverables in the branch (only with "[entrega]" in the commit message)
+        if: ${{ steps.decidir.outputs.hacer == 'true' && (matrix.godzilla) && github.event_name == 'push' && contains(github.event.head_commit.message, '[entrega]') }}
+        run: |
+          mkdir -p entregas/godzilla
+          cp out/godzilla/${{ matrix.output }} out/godzilla/subtitulos.srt out/godzilla/locucion.md out/godzilla/comprobacion.txt entregas/godzilla/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f entregas/godzilla
+          git commit -m "Entrega Godzilla: MP4 final con voz, SRT y locución [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i * 5)); done
 
       - name: Render separate audio stems (voz, música, efectos)
         if: ${{ steps.decidir.outputs.hacer == 'true' && (matrix.pistas) }}
