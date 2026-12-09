@@ -1,0 +1,69 @@
+name: Publicar entrega
+
+# Publica los entregables de un render ya hecho, sin volver a renderizar:
+#   commit con "[publicar:<run_id>:<carpeta>:<artifact>]" en el mensaje
+#   (p. ej. [publicar:48417173637:kaiju:sobrevivirias-al-kaiju])
+# → Release con el MP4 completo + entregas/<carpeta>/ en la rama (MP4 en partes < 100 MB).
+on:
+  push:
+
+jobs:
+  publicar:
+    if: contains(github.event.head_commit.message, '[publicar:')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - name: Leer parámetros
+        id: p
+        env:
+          MENSAJE: ${{ github.event.head_commit.message }}
+        run: |
+          v=$(printf '%s' "$MENSAJE" | grep -o '\[publicar:[^]]*\]' | head -1 | tr -d '[]')
+          IFS=: read -r _ run carpeta artifact <<< "$v"
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "carpeta=$carpeta" >> "$GITHUB_OUTPUT"
+          echo "artifact=$artifact" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ steps.p.outputs.artifact }}-entregables
+          path: out/entrega
+          run-id: ${{ steps.p.outputs.run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: ${{ steps.p.outputs.artifact }}-pistas
+          path: out/pistas-wav
+          run-id: ${{ steps.p.outputs.run }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Release con el MP4 completo
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          tag="${{ steps.p.outputs.carpeta }}-${{ steps.p.outputs.run }}"
+          ls -la out/entrega out/entrega/pistas || true
+          archivos=$(find out/entrega -maxdepth 1 -type f \( -name '*.mp4' -o -name '*.srt' -o -name '*.md' -o -name '*.txt' \))
+          for p in out/entrega/pistas/*.m4a; do [ -f "$p" ] && cp "$p" "out/entrega/pista-$(basename "$p")"; done
+          gh release create "$tag" $archivos out/entrega/pista-*.m4a --target "${GITHUB_REF_NAME}" --title "Entrega ${{ steps.p.outputs.carpeta }} (${tag})" --notes "MP4 final con voz, subtítulos SRT, locución, comprobación y pistas separadas (voz, música, efectos)."
+
+      - name: Guardar en la rama (MP4 en partes de 90 MB)
+        run: |
+          d=entregas/${{ steps.p.outputs.carpeta }}
+          mkdir -p "$d"
+          rm -f out/entrega/pista-*.m4a
+          cp -r out/entrega/. "$d/"
+          for f in "$d"/*.mp4; do
+            if [ "$(stat -c %s "$f")" -gt 95000000 ]; then split -b 90M -d "$f" "$f.parte"; rm "$f"; fi
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "$d"
+          git commit -m "Entrega ${{ steps.p.outputs.carpeta }}: MP4 (en partes), SRT, locución y pistas [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i * 5)); done
