@@ -1,0 +1,343 @@
+1
+00:00:00,291 --> 00:00:01,495
+¡Godzilla ya está aquí!
+
+2
+00:00:02,724 --> 00:00:04,574
+Un paso va a destruir esta avenida.
+
+3
+00:00:05,072 --> 00:00:06,419
+Uno, autobús.
+
+4
+00:00:06,936 --> 00:00:08,448
+Dos, patio lateral.
+
+5
+00:00:08,965 --> 00:00:10,292
+Tres, pasarela.
+
+6
+00:00:10,809 --> 00:00:11,481
+¡Elige!
+
+7
+00:00:17,660 --> 00:00:18,458
+¡El dos!
+
+8
+00:00:19,013 --> 00:00:20,756
+El autobús estaba bajo su pie.
+
+9
+00:00:21,317 --> 00:00:23,397
+La pasarela cruzaba la misma avenida.
+
+10
+00:00:23,947 --> 00:00:26,060
+En el patio quedaste fuera de ese paso.
+
+11
+00:00:27,260 --> 00:00:29,319
+Si acertaste, suma un punto.
+
+12
+00:00:29,863 --> 00:00:31,324
+Quedan cuatro decisiones.
+
+13
+00:00:31,874 --> 00:00:33,712
+Si fallaste, sigue jugando:
+
+14
+00:00:33,732 --> 00:00:35,008
+cuenta tus aciertos.
+
+15
+00:00:35,558 --> 00:00:37,443
+Ahora necesitas salir del puerto.
+
+16
+00:00:38,660 --> 00:00:39,937
+Llegas a la terminal.
+
+17
+00:00:40,491 --> 00:00:41,908
+El suelo vuelve a temblar.
+
+18
+00:00:42,458 --> 00:00:44,158
+Uno, subir en ascensor.
+
+19
+00:00:44,708 --> 00:00:46,832
+Dos, cruzar el puente de cristal.
+
+20
+00:00:47,393 --> 00:00:49,702
+Tres, bajar por la escalera interior.
+
+21
+00:00:50,252 --> 00:00:51,387
+Mira las luces.
+
+22
+00:00:51,937 --> 00:00:52,887
+Mira el techo.
+
+23
+00:00:53,437 --> 00:00:54,767
+Tienes cinco segundos.
+
+24
+00:01:00,960 --> 00:01:01,802
+¡El tres!
+
+25
+00:01:02,356 --> 00:01:04,749
+El ascensor perdió la energía y el cristal ya
+
+26
+00:01:04,769 --> 00:01:05,904
+estaba fracturado.
+
+27
+00:01:06,454 --> 00:01:08,774
+La escalera seguía conectada con la salida.
+
+28
+00:01:09,324 --> 00:01:11,524
+En esta escena, esa era tu ruta.
+
+29
+00:01:12,074 --> 00:01:14,002
+¿Viste las grietas antes de elegir?
+
+30
+00:01:15,226 --> 00:01:16,329
+Eso fue un paso.
+
+31
+00:01:16,872 --> 00:01:19,018
+Lo que está cargando ahora es mucho peor.
+
+32
+00:01:20,226 --> 00:01:21,981
+Sus placas se están iluminando.
+
+33
+00:01:22,524 --> 00:01:24,453
+Godzilla prepara el aliento atómico.
+
+34
+00:01:25,003 --> 00:01:27,213
+Uno, salir por el corredor lateral.
+
+35
+00:01:27,774 --> 00:01:29,876
+Dos, cubrirte detrás del camión.
+
+36
+00:01:30,426 --> 00:01:32,757
+Tres, correr por la avenida frente a él.
+
+37
+00:01:33,307 --> 00:01:34,887
+Elige antes de que dispare.
+
+38
+00:01:41,093 --> 00:01:41,783
+¡El uno!
+
+39
+00:01:42,337 --> 00:01:44,787
+Saliste de su línea de tiro antes del ataque.
+
+40
+00:01:45,337 --> 00:01:47,328
+El camión no era un escudo y correr delante
+
+41
+00:01:47,348 --> 00:01:48,765
+del rayo no te ayudaba.
+
+42
+00:01:49,315 --> 00:01:51,504
+La pista era hacia dónde estaba apuntando,
+
+43
+00:01:51,565 --> 00:01:53,156
+no qué tan rápido corrías.
+
+44
+00:01:54,393 --> 00:01:55,659
+La calle se despejó.
+
+45
+00:01:56,202 --> 00:01:57,652
+Pero todavía no cruces.
+
+46
+00:01:59,393 --> 00:02:01,504
+Ya viste pasar sus piernas y la salida está
+
+47
+00:02:01,524 --> 00:02:02,191
+enfrente.
+
+48
+00:02:02,735 --> 00:02:04,152
+Uno, cruzar ahora.
+
+49
+00:02:04,713 --> 00:02:07,000
+Dos, esperar a que termine de pasar.
+
+50
+00:02:07,550 --> 00:02:10,033
+Tres, subir al poste para evitar el golpe.
+
+51
+00:02:10,583 --> 00:02:12,272
+Fíjate en lo que viene detrás.
+
+52
+00:02:12,822 --> 00:02:13,522
+¡Elige!
+
+53
+00:02:19,726 --> 00:02:20,524
+¡El dos!
+
+54
+00:02:21,079 --> 00:02:22,559
+Habías visto sus piernas,
+
+55
+00:02:22,579 --> 00:02:23,822
+pero faltaba la cola.
+
+56
+00:02:24,372 --> 00:02:26,224
+Cruzar antes te metía en el barrido.
+
+57
+00:02:26,774 --> 00:02:28,572
+El poste tampoco quedaba fuera.
+
+58
+00:02:29,122 --> 00:02:31,779
+Esperaste a que pasara completa y después cruzaste.
+
+59
+00:02:32,329 --> 00:02:34,192
+Esta vez importaba cuándo moverte.
+
+60
+00:02:35,426 --> 00:02:36,724
+Falta una decisión.
+
+61
+00:02:37,268 --> 00:02:39,098
+Y el peligro ahora viene del agua.
+
+62
+00:02:40,426 --> 00:02:42,233
+Godzilla vuelve al mar y el agua invade el
+
+63
+00:02:42,253 --> 00:02:42,844
+puerto.
+
+64
+00:02:43,387 --> 00:02:45,196
+Uno, alcanzar la lancha.
+
+65
+00:02:45,757 --> 00:02:47,359
+Dos, bajar al metro.
+
+66
+00:02:47,920 --> 00:02:50,337
+Tres, subir por la rampa hacia la colina.
+
+67
+00:02:50,887 --> 00:02:52,653
+Dos caminos parecen rápidos.
+
+68
+00:02:53,203 --> 00:02:54,903
+Solo uno sigue fuera del agua.
+
+69
+00:02:55,453 --> 00:02:56,468
+Última elección.
+
+70
+00:03:02,693 --> 00:03:03,535
+¡El tres!
+
+71
+00:03:04,089 --> 00:03:06,156
+La lancha seguía dentro del puerto y el metro
+
+72
+00:03:06,176 --> 00:03:07,191
+ya se inundaba.
+
+73
+00:03:07,741 --> 00:03:09,645
+La rampa te alejaba del agua hasta el punto
+
+74
+00:03:09,665 --> 00:03:10,550
+de evacuación.
+
+75
+00:03:11,100 --> 00:03:12,430
+Si elegiste el tres,
+
+76
+00:03:12,459 --> 00:03:14,354
+te salvaste en esta última ronda.
+
+77
+00:03:15,693 --> 00:03:16,426
+Llegaste.
+
+78
+00:03:16,970 --> 00:03:18,550
+Ahora cuenta tus aciertos.
+
+79
+00:03:20,693 --> 00:03:21,730
+Cinco de cinco:
+
+80
+00:03:21,813 --> 00:03:23,513
+no se te escapó ninguna pista.
+
+81
+00:03:24,057 --> 00:03:24,626
+Cuatro:
+
+82
+00:03:24,676 --> 00:03:25,343
+buen ojo.
+
+83
+00:03:25,893 --> 00:03:26,767
+Tres o menos:
+
+84
+00:03:26,796 --> 00:03:29,007
+ya sabes qué revisar en el próximo intento.
+
+85
+00:03:29,557 --> 00:03:30,713
+¿Cuántas acertaste?
+
+86
+00:03:31,263 --> 00:03:33,887
+¿Y qué monstruo debería aparecer en el siguiente reto?

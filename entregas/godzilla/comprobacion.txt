@@ -1,0 +1,24 @@
+# Comprobación del MP4
+codec_name=h264
+codec_type=video
+width=1920
+height=1080
+display_aspect_ratio=16:9
+r_frame_rate=30/1
+codec_name=aac
+codec_type=audio
+r_frame_rate=0/0
+duration=217.000000
+# Sonoridad final
+    Threshold: -25.3 LUFS
+
+  Loudness range:
+    LRA:         7.7 LU
+    Threshold: -35.3 LUFS
+    LRA low:   -19.4 LUFS
+    LRA high:  -11.7 LUFS
+
+  True peak:
+    Peak:       -0.4 dBFS
+[out#0/null @ 0x5ee2fea1eb80] video:2643KiB audio:40672KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame= 6507 fps=1086 q=-0.0 Lsize=N/A time=00:03:36.90 bitrate=N/A speed=36.2x elapsed=0:00:05.98    
