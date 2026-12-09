@@ -17,6 +17,9 @@
     "voz:downey": "python3 scripts/generar-voz.py src/downey/guion.json",
     "audio:godzilla": "python3 scripts/generar-audio-godzilla.py",
     "voz:godzilla": "python3 scripts/generar-voz.py src/godzilla/guion.json",
+    "audio:kaiju": "python3 scripts/generar-audio-kaiju.py",
+    "voz:kaiju": "python3 scripts/generar-voz.py src/kaiju/guion.json",
+    "render:kaiju": "remotion render src/index.ts Kaiju out/sobrevivirias-al-kaiju.mp4 --codec=h264 --crf=17 --x264-preset=slow --pixel-format=yuv420p",
     "render:godzilla": "remotion render src/index.ts Godzilla out/sobrevivirias-a-godzilla.mp4 --codec=h264 --crf=18 --x264-preset=slow --pixel-format=yuv420p",
     "render:downey": "remotion render src/index.ts Downey out/downey-recluso-p50522.mp4 --codec=h264 --crf=17 --x264-preset=slow --pixel-format=yuv420p"
   },

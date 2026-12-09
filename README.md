@@ -9,6 +9,7 @@ Videos generados con [Remotion](https://www.remotion.dev/).
 | `Stallone` | 1920×1080 · 30 fps · ~3:20 (según la narración) | `src/stallone/` |
 | `Downey` | 1920×1080 · 30 fps · ~3:00 (según la narración) | `src/downey/` |
 | `Godzilla` | 1920×1080 · 30 fps · ~3:30 (según la narración) | `src/godzilla/` |
+| `Kaiju` | 1920×1080 · 30 fps · ~4:00 (según la narración) | `src/kaiju/` |
 
 ## ¿Cuánto aguanta tu cuerpo? (`CuerpoExtremo`)
 
@@ -69,6 +70,15 @@ La música ambiental y los efectos (`whoosh`, `tic`) se sintetizan con
 - Las alternativas descartadas se disuelven en píxeles de simulación **antes** del impacto; la destrucción no se revierte; partículas y escombros con semilla fija.
 - Música y efectos originales sintetizados: `npm run audio:godzilla` (`scripts/generar-audio-godzilla.py`).
 - GitHub Actions genera la voz (`es-MX-JorgeNeural`), renderiza, normaliza el MP4 a −14 LUFS / −1 dBTP, comprueba resolución, duración y audio, y publica `sobrevivirias-a-godzilla-entregables` (MP4, `subtitulos.srt`, `locucion.md`, `comprobacion.txt`) y las pistas separadas.
+
+## ¿Sobrevivirías al KAIJU? (`Kaiju`, versión 2)
+
+- Kaiju de **diseño original** (`src/kaiju/Kaiju.tsx`, vista previa `KaijuModelSheet`): bípedo encorvado, piernas digitígradas con rodilla y corvejón, garras que se clavan en el asfalto, cabeza en cuña con dos cuernos, lomo de escudos con fisuras de magma que se encienden de la cola a la cabeza y ataque en ola de calor anaranjada. Rugido propio (gruñido grave + capa metálica).
+- Gancho de 8 s (pie que cae hacia la cámara) y contador **ACIERTOS 0/5**. Cinco rondas de **cinco opciones** con dificultad creciente; respuestas **4, 3, 3, 5, 4**. Giro en la ronda 3 (sigue el ruido), sembrado en la 2 (helicóptero) y resuelto en la 5.
+- Estructura común en `src/kaiju/Ronda.tsx`: la cuenta de 5 s calla la música (solo tic-tac); la revelación repite la misma escena en cámara lenta con la cámara sobre cada opción equivocada y termina con **✓ SOBREVIVES**.
+- Una paleta por ronda (`estilo.ts`): atardecer, emergencia roja, noche con neones, tormenta, amanecer en el puerto. Agua de la ronda 5: la superficie es una capa delante de lo sumergido, con espuma y estela.
+- Música y efectos originales: `npm run audio:kaiju`. Mezcla: voz −16 LUFS, música −12 dB bajo la voz; el MP4 final queda a −16 LUFS con pico real ≤ −1 dBTP.
+- GitHub Actions: con `[solo:Kaiju]` en el mensaje del commit solo se renderiza este video; con `[entrega]` el MP4, los subtítulos, la locución, la comprobación y las pistas separadas (`pistas/voz.m4a`, `musica.m4a`, `efectos.m4a`) se guardan en `entregas/kaiju/`.
 
 ## Comandos
 

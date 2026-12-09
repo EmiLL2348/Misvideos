@@ -8,6 +8,9 @@ import { DowneyShort, ShortProps, metadatosShort } from "./downey/DowneyShort";
 import { ModelSheet } from "./godzilla/ModelSheet";
 import { GodzillaProps, GodzillaVideo, metadatosGodzilla } from "./godzilla/GodzillaVideo";
 import { calcularTiempo } from "./godzilla/tiempo";
+import { KaijuModelSheet } from "./kaiju/ModelSheet";
+import { KaijuProps, KaijuVideo, metadatosKaiju } from "./kaiju/KaijuVideo";
+import { calcularTiempo as tiempoKaiju } from "./kaiju/tiempo";
 import { Stallone, StalloneProps, metadatosStallone, timelineStallone } from "./stallone/Stallone";
 
 export const RemotionRoot: React.FC = () => {
@@ -83,6 +86,17 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={{ manifiesto: null, subtitulos: true, pista: "mezcla" } satisfies GodzillaProps}
         calculateMetadata={metadatosGodzilla}
       />
+      <Composition
+        id="Kaiju"
+        component={KaijuVideo}
+        durationInFrames={tiempoKaiju(null).totalF}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{ manifiesto: null, subtitulos: true, pista: "mezcla" } satisfies KaijuProps}
+        calculateMetadata={metadatosKaiju}
+      />
+      <Composition id="KaijuModelSheet" component={KaijuModelSheet} durationInFrames={90} fps={30} width={1920} height={1080} />
       <Composition id="GodzillaModelSheet" component={ModelSheet} durationInFrames={90} fps={30} width={1920} height={1080} />
     </>
   );

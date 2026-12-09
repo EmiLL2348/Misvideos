@@ -58,7 +58,19 @@ jobs:
             manifiesto: public/audio/godzilla/voz.json
             flags: --crf=18 --x264-preset=slow --pixel-format=yuv420p --audio-codec=aac
             pistas: true
-            godzilla: true
+            entrega: godzilla
+            lufs: -14
+          - id: Kaiju
+            output: sobrevivirias-al-kaiju.mp4
+            artifact: sobrevivirias-al-kaiju
+            guion: src/kaiju/guion.json
+            manifiesto: public/audio/kaiju/voz.json
+            # 1080p nativo, H.264 CRF 17 (preset slow), AAC 256k
+            flags: --crf=17 --x264-preset=slow --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=256k --concurrency=4
+            pistas: true
+            entrega: kaiju
+            lufs: -16
+            timeout: 120
           - id: DowneyShort
             output: downey-short-vertical.mp4
             artifact: downey-short-vertical
@@ -74,6 +86,9 @@ jobs:
           EVENTO: ${{ github.event_name }}
         run: |
           if [ "$BAJO_DEMANDA" = "true" ] && [ "$EVENTO" != "workflow_dispatch" ] && ! printf '%s' "$MENSAJE" | grep -q "\[3d\]"; then
+            echo "hacer=false" >> "$GITHUB_OUTPUT"
+          elif printf '%s' "$MENSAJE" | grep -q "\[solo:" && ! printf '%s' "$MENSAJE" | grep -q "\[solo:${{ matrix.id }}\]"; then
+            # "[solo:Kaiju]" en el mensaje del commit: renderiza solo ese video (más rápido)
             echo "hacer=false" >> "$GITHUB_OUTPUT"
           else
             echo "hacer=true" >> "$GITHUB_OUTPUT"
@@ -120,42 +135,26 @@ jobs:
         if: ${{ steps.decidir.outputs.hacer == 'true' }}
         run: npx remotion render src/index.ts ${{ matrix.id }} out/${{ matrix.output }} --codec=h264 ${{ matrix.flags }}
 
-      - name: Loudness (-14 LUFS, -1 dBTP), checks and voice-over files (Godzilla)
-        if: ${{ steps.decidir.outputs.hacer == 'true' && (matrix.godzilla) }}
+      - name: Loudness, checks and voice-over files (deliverables)
+        if: ${{ steps.decidir.outputs.hacer == 'true' && (matrix.entrega) }}
         run: |
           f=out/${{ matrix.output }}
-          ffmpeg -y -loglevel error -i "$f" -c:v copy -af loudnorm=I=-14:TP=-1:LRA=11 -c:a aac -b:a 192k -ar 48000 out/norm.mp4
+          d=out/${{ matrix.entrega }}
+          mkdir -p "$d"
+          # sonoridad integrada y limitador: pico real ≤ −1 dBTP
+          ffmpeg -y -loglevel error -i "$f" -c:v copy -af "loudnorm=I=${{ matrix.lufs }}:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false" -c:a aac -b:a 256k -ar 48000 out/norm.mp4
           mv out/norm.mp4 "$f"
-          python scripts/subtitulos-godzilla.py
-          cp "$f" out/godzilla/
+          python scripts/subtitulos-godzilla.py ${{ matrix.guion }} "$d"
+          cp "$f" "$d/"
           {
             echo "# Comprobación del MP4"
-            ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,display_aspect_ratio -show_entries format=duration -of default=nw=1 "$f"
+            ffprobe -v error -show_entries stream=codec_type,codec_name,profile,width,height,r_frame_rate,display_aspect_ratio,bit_rate -show_entries format=duration,size -of default=nw=1 "$f"
             echo "# Sonoridad final"
             ffmpeg -hide_banner -nostats -i "$f" -af ebur128=peak=true -f null - 2>&1 | tail -12
-          } | tee out/godzilla/comprobacion.txt
+          } | tee "$d/comprobacion.txt"
           ffprobe -v error -select_streams a -show_entries stream=codec_type -of csv=p=0 "$f" | grep -q audio
           # decodifica el archivo completo de principio a fin (falla si está dañado)
-          ffmpeg -v error -i "$f" -f null - 
-
-      - name: Upload Godzilla deliverables (MP4, SRT, locución, comprobación)
-        if: ${{ steps.decidir.outputs.hacer == 'true' && (matrix.godzilla) }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: ${{ matrix.artifact }}-entregables
-          path: out/godzilla/
-          if-no-files-found: error
-
-      - name: Save Godzilla deliverables in the branch (only with "[entrega]" in the commit message)
-        if: ${{ steps.decidir.outputs.hacer == 'true' && (matrix.godzilla) && github.event_name == 'push' && contains(github.event.head_commit.message, '[entrega]') }}
-        run: |
-          mkdir -p entregas/godzilla
-          cp out/godzilla/${{ matrix.output }} out/godzilla/subtitulos.srt out/godzilla/locucion.md out/godzilla/comprobacion.txt entregas/godzilla/
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f entregas/godzilla
-          git commit -m "Entrega Godzilla: MP4 final con voz, SRT y locución [skip ci]"
-          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i * 5)); done
+          ffmpeg -v error -i "$f" -f null -
 
       - name: Render separate audio stems (voz, música, efectos)
         if: ${{ steps.decidir.outputs.hacer == 'true' && (matrix.pistas) }}
@@ -163,6 +162,32 @@ jobs:
           for p in voz musica efectos; do
             npx remotion render src/index.ts ${{ matrix.id }} out/pistas/$p.wav --codec=wav --props="{\"pista\":\"$p\"}"
           done
+          if [ -n "${{ matrix.entrega }}" ]; then
+            mkdir -p out/${{ matrix.entrega }}/pistas
+            for p in voz musica efectos; do
+              ffmpeg -y -loglevel error -i out/pistas/$p.wav -c:a aac -b:a 256k out/${{ matrix.entrega }}/pistas/$p.m4a
+            done
+          fi
+
+      - name: Upload deliverables (MP4, SRT, locución, comprobación, pistas)
+        if: ${{ steps.decidir.outputs.hacer == 'true' && (matrix.entrega) }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}-entregables
+          path: out/${{ matrix.entrega }}/
+          if-no-files-found: error
+
+      - name: Save deliverables in the branch (only with "[entrega]" in the commit message)
+        if: ${{ steps.decidir.outputs.hacer == 'true' && (matrix.entrega) && github.event_name == 'push' && contains(github.event.head_commit.message, '[entrega]') }}
+        run: |
+          d=entregas/${{ matrix.entrega }}
+          mkdir -p "$d"
+          cp -r out/${{ matrix.entrega }}/. "$d/"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f "$d"
+          git commit -m "Entrega ${{ matrix.entrega }}: MP4 final con voz, SRT, locución y pistas [skip ci]"
+          for i in 1 2 3 4; do git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep $((i * 5)); done
 
       - name: Upload audio stems
         if: ${{ steps.decidir.outputs.hacer == 'true' && (matrix.pistas) }}

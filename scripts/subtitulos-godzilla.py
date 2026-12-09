@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Exporta, con los tiempos REALES del audio (public/audio/godzilla/voz.json):
+Exporta, con los tiempos REALES del audio (public/<carpeta>/voz.json):
+  uso: subtitulos-godzilla.py [guion.json] [carpeta de salida]
   out/godzilla/locucion.md   locución segmentada con marcas de tiempo (lista para otro sintetizador)
   out/godzilla/subtitulos.srt  subtítulos (frases de ≤ 9 palabras, una línea)
 Replica la línea de tiempo de src/godzilla/tiempo.ts:
@@ -10,14 +11,16 @@ Sin voz.json estima ~150 palabras por minuto (y lo indica en el archivo).
 import json
 import math
 import re
+import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 FPS = 30
-guion = json.loads((RAIZ / "src/godzilla/guion.json").read_text(encoding="utf-8"))
+RUTA_GUION = RAIZ / (sys.argv[1] if len(sys.argv) > 1 else "src/godzilla/guion.json")
+guion = json.loads(RUTA_GUION.read_text(encoding="utf-8"))
 ruta_voz = RAIZ / "public" / guion["carpeta"] / "voz.json"
 voz = json.loads(ruta_voz.read_text(encoding="utf-8")) if ruta_voz.exists() else None
-SALIDA = RAIZ / "out" / "godzilla"
+SALIDA = RAIZ / (sys.argv[2] if len(sys.argv) > 2 else "out/godzilla")
 SALIDA.mkdir(parents=True, exist_ok=True)
 
 
@@ -30,7 +33,7 @@ def tc(seg, srt=True):
 
 
 cursor = 0
-lineas_md = ["# Locución segmentada · ¿Sobrevivirías a GODZILLA?", ""]
+lineas_md = [f"# Locución segmentada · {guion.get('tituloVideo', '¿Sobrevivirías a GODZILLA?')}", ""]
 if not voz:
     lineas_md += ["> Tiempos ESTIMADOS (~150 ppm): no hay voz.json generado.", ""]
 else:
