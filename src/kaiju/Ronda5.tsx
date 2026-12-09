@@ -269,8 +269,8 @@ export const cfgR5: CfgRonda = {
       <Efecto archivo="motor-lancha" en={Math.round(info.ventanas[0].desde + 4)} vol={0.5} dur={info.clave[0] - info.ventanas[0].desde} />
       <Efecto archivo="golpe-agua" en={info.clave[0] + 4} vol={0.7} />
       <Efecto archivo="agua" en={info.clave[1]} vol={0.5} dur={90} />
-      <Efecto archivo="pisada" en={Math.round(info.clave[2] + 22 / 0.45)} vol={0.85} />
-      <Efecto archivo="metal" en={info.clave[3] + 20} vol={0.5} />
+      <Efecto archivo="pisada" en={info.enRel(2, 22)} vol={0.85} />
+      <Efecto archivo="metal" en={info.enRel(3, 10)} vol={0.5} />
       <Efecto archivo="oleaje" en={info.clave[3] + 6} vol={0.6} />
     </>
   ),

@@ -70,6 +70,7 @@ export type InfoRonda = ReturnType<typeof useRonda> & {
   ventanas: { n: number; desde: number; hasta: number }[];
   clave: number[]; // fotogramas locales en que ocurre el momento clave (intro + cada repetición)
   relDe: (f: number) => number;
+  enRel: (k: number, rel: number) => number; // fotograma en que la repetición k llega a `rel`
 };
 
 const clampCam = (c: Camara): Camara => {
@@ -119,7 +120,14 @@ export const RondaBase: React.FC<{ cfg: CfgRonda }> = ({ cfg }) => {
     const o = ops[n - 1];
     return Math.max(r.rev + 20, r.cue("revela", o.palabra, o.nPal ?? 1) - 8);
   });
-  const ventanas = cfg.orden.map((n, k) => ({ n, desde: inicios[k], hasta: k < inicios.length - 1 ? inicios[k + 1] : r.enl }));
+  // cada repetición dura lo que la voz tarda en nombrar la opción: el momento clave
+  // cae siempre hacia la mitad de su ventana (la cámara lenta se ajusta)
+  const ventanas = cfg.orden.map((n, k) => {
+    const desde = inicios[k];
+    const hasta = k < inicios.length - 1 ? inicios[k + 1] : r.enl;
+    const v = k < inicios.length - 1 ? Math.max(vel, lead / Math.max(16, (hasta - desde) * 0.55)) : vel;
+    return { n, desde, hasta, vel: v };
+  });
   const kValida = ventanas.length - 1;
   const cueValida = r.cue("revela", cfg.palabraValida);
   const teRev = r.te(r.rev);
@@ -128,10 +136,10 @@ export const RondaBase: React.FC<{ cfg: CfgRonda }> = ({ cfg }) => {
     for (let k = ventanas.length - 1; k >= 0; k--) if (fr >= ventanas[k].desde) {
       const v = ventanas[k];
       if (k === kValida && fr >= r.enl) {
-        const relFin = -lead + (r.enl - v.desde) * vel;
+        const relFin = -lead + (r.enl - v.desde) * v.vel;
         return relFin + (fr - r.enl);
       }
-      return -lead + (fr - v.desde) * vel;
+      return -lead + (fr - v.desde) * v.vel;
     }
     return -lead;
   };
@@ -140,8 +148,9 @@ export const RondaBase: React.FC<{ cfg: CfgRonda }> = ({ cfg }) => {
   for (let k = 0; k < ventanas.length; k++) if (f >= ventanas[k].desde) ventana = k;
   const foco = fase === "rev" || fase === "enl" ? ventanas[Math.max(0, ventana)].n : null;
   const e: Estado = { f, t: r.te(f), rel: relDe(f), foco, fase, ventana };
-  const clave = [...ventanas.map((v) => Math.round(v.desde + lead / vel))];
-  const info: InfoRonda = { ...r, ventanas, clave, relDe };
+  const clave = ventanas.map((v) => Math.round(v.desde + lead / v.vel));
+  const enRel = (k: number, rel: number) => Math.round(ventanas[k].desde + (rel + lead) / ventanas[k].vel);
+  const info: InfoRonda = { ...r, ventanas, clave, relDe, enRel };
 
   // cámara
   let cam = cfg.camara(e);

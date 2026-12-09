@@ -229,9 +229,9 @@ export const Ronda3: React.FC = () => {
             <Efecto archivo="ola-calor" en={c - 2} vol={0.85} />
           </React.Fragment>
         ))}
-        <Efecto archivo="explosion" en={info.clave[0] + 18} vol={0.8} />
-        <Efecto archivo="fuego" en={info.clave[1] + 10} vol={0.5} />
-        <Efecto archivo="vapor" en={info.clave[3] + 18} vol={0.5} />
+        <Efecto archivo="explosion" en={info.enRel(0, 10)} vol={0.8} />
+        <Efecto archivo="fuego" en={info.enRel(1, 6)} vol={0.5} />
+        <Efecto archivo="vapor" en={info.enRel(3, 10)} vol={0.5} />
         <Efecto archivo="alivio" en={info.clave[4] + 50} vol={0.35} />
       </>
     ),

@@ -20,9 +20,9 @@ export const usarPista = (tipo: "voz" | "musica" | "efectos") => {
 /** Efecto de sonido original (scripts/generar-audio-kaiju.py) en un fotograma local. */
 export const Efecto: React.FC<{ archivo: string; en: number; vol?: number; dur?: number; velocidad?: number }> = ({ archivo, en, vol = 0.5, dur = 120, velocidad = 1 }) => {
   const on = usarPista("efectos");
-  if (!on || !(en >= 0) || !Number.isFinite(en)) return null;
+  if (!on || !(en >= 0) || !Number.isFinite(en) || !(dur >= 1)) return null;
   return (
-    <Sequence from={Math.round(en)} durationInFrames={dur} layout="none">
+    <Sequence from={Math.round(en)} durationInFrames={Math.round(dur)} layout="none">
       <Audio src={staticFile(`audio/kaiju/${archivo}.mp3`)} volume={vol} playbackRate={velocidad} />
     </Sequence>
   );

@@ -231,13 +231,13 @@ export const cfgR4: CfgRonda = {
       {info.clave.map((c, k) => (
         <React.Fragment key={k}>
           <Efecto archivo="cola" en={c - 4} vol={0.85} velocidad={0.8} />
-          <Efecto archivo="cola" en={Math.round(c + 44 / 0.42) - 4} vol={0.7} velocidad={0.8} />
+          <Efecto archivo="cola" en={info.enRel(k, 44) - 4} vol={0.7} velocidad={0.8} />
           <Efecto archivo="trueno" en={c} vol={0.35} />
         </React.Fragment>
       ))}
-      <Efecto archivo="poste" en={Math.round(info.clave[2] + golpe(1080) / 0.42)} vol={0.7} />
-      <Efecto archivo="metal" en={Math.round(info.clave[3] + golpe(1270) / 0.42)} vol={0.6} />
-      <Efecto archivo="alivio" en={Math.round(info.clave[4] + 30 / 0.42)} vol={0.35} />
+      <Efecto archivo="poste" en={info.enRel(2, golpe(1080))} vol={0.7} />
+      <Efecto archivo="metal" en={info.enRel(3, golpe(1270))} vol={0.6} />
+      <Efecto archivo="alivio" en={info.enRel(4, 30)} vol={0.35} />
     </>
   ),
 };
