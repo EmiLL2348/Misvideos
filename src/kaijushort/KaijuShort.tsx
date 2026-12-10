@@ -191,12 +191,6 @@ const contorno = (px: number, color = "#000") => ({
   paintOrder: "stroke fill" as const,
 });
 
-const Llama: React.FC<{ tam: number }> = ({ tam }) => (
-  <svg width={tam} height={tam * 1.25} viewBox="-50 -125 100 125" style={{ display: "block" }}>
-    <path d="M-40,0 Q-55,-55 -12,-92 Q-20,-55 6,-46 Q0,-90 22,-122 Q30,-70 46,-40 Q58,-14 40,0 Z" fill="#FF5A14" stroke="#000" strokeWidth={7} />
-    <path d="M-20,0 Q-26,-34 0,-58 Q4,-30 20,-24 Q28,-8 18,0 Z" fill="#FFD25A" />
-  </svg>
-);
 
 const Insignia: React.FC<{ n: number; tam: number; color?: string }> = ({ n, tam, color }) => (
   <div
@@ -234,11 +228,9 @@ const Gancho: React.FC<{ fr: number; m: Marcas }> = ({ fr, m }) => {
   const pulso = 1 + Math.sin(fr / 4) * 0.025;
   return (
     <Centro top={700} style={{ opacity: fuera, transform: `scale(${pulso})` }}>
-      <div style={{ fontFamily: F_ROTULO, fontWeight: 900, fontSize: 104, color: "#FFF", lineHeight: 1, ...contorno(14) }}>VA A LANZAR</div>
-      <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 6 }}>
-        <div style={{ fontFamily: F_ROTULO, fontWeight: 900, fontSize: 158, color: "#FF9A2A", lineHeight: 1, ...contorno(16), textShadow: "0 0 40px rgba(255,120,30,0.8)" }}>FUEGO</div>
-        <Llama tam={120} />
-      </div>
+      <div style={{ fontFamily: F_ROTULO, fontWeight: 900, fontSize: 96, color: "#FFF", lineHeight: 1, ...contorno(14) }}>SOLO 1</div>
+      <div style={{ fontFamily: F_ROTULO, fontWeight: 900, fontSize: 120, color: "#FFD23A", lineHeight: 1, marginTop: 6, ...contorno(16), textShadow: "0 0 40px rgba(255,170,30,0.7)" }}>ESCONDITE</div>
+      <div style={{ fontFamily: F_ROTULO, fontWeight: 900, fontSize: 96, color: "#FFF", lineHeight: 1, marginTop: 6, ...contorno(14) }}>TE SALVA</div>
     </Centro>
   );
 };
@@ -305,15 +297,6 @@ const Cuenta: React.FC<{ fr: number; m: Marcas }> = ({ fr, m }) => {
   const entra = rebote(fr, m.cuenta + k * paso, 30, 10);
   return (
     <>
-      <Centro top={624}>
-        <div style={{ fontFamily: F_ROTULO, fontWeight: 900, fontSize: 46, color: "#FFF", ...contorno(8), display: "flex", alignItems: "center", gap: 12 }}>
-          COMENTA TU NÚMERO
-          <svg width={40} height={44} viewBox="0 0 40 44">
-            <path d="M20,2 L20,30 M6,20 L20,40 L34,20" stroke="#000" strokeWidth={12} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M20,2 L20,30 M6,20 L20,40 L34,20" stroke={AMARILLO} strokeWidth={6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </div>
-      </Centro>
       <Centro top={1010}>
         <div style={{ fontFamily: F_ROTULO, fontWeight: 900, fontSize: 112, color: AMARILLO, lineHeight: 1, ...contorno(14) }}>¡ELIGE!</div>
         <div style={{ fontFamily: F_ROTULO, fontWeight: 900, fontSize: 330, color: "#FFF", lineHeight: 0.95, ...contorno(20), transform: `scale(${(0.6 + 0.4 * entra) * lat})`, textShadow: "0 0 60px rgba(255,90,30,0.7)" }}>{3 - k}</div>
@@ -394,7 +377,7 @@ const Llamada: React.FC<{ fr: number; m: Marcas }> = ({ fr, m }) => {
 
 /* ─────────────────────────── subtítulos ─────────────────────────── */
 
-const CLAVES = ["fuego", "cuatro", "segundos", "escondes", "camion", "contenedor", "puente", "inflamable", "horno", "calor", "alcanza", "tres", "ronda", "cinco", "engana", "atreves", "escucha"];
+const CLAVES = ["escondite", "salva", "eliges", "fuego", "cuatro", "segundos", "escondes", "camion", "contenedor", "puente", "inflamable", "horno", "calor", "alcanza", "tres", "ronda", "cinco", "engana", "atreves", "escucha"];
 const esClave = (norm: string) => CLAVES.some((c) => norm.startsWith(c));
 
 const Subtitulos: React.FC<{ fr: number; tm: TiempoS }> = ({ fr, tm }) => {

@@ -299,7 +299,7 @@ export const Escena: React.FC<{ e: EstadoS; cam: Cam; tu: React.ReactNode; calor
         <g transform={camT(cam, 0.15)}>
           <rect x={-3000} y={-3000} width={7000} height={7000} fill={pal.cielo[0]} />
           <g transform="translate(-600,0) scale(2.2,1)">
-            <Cielo pal={pal} id="ks" horizonte={SUELO} luna={[620, 260]} estrellas t={t} />
+            <Cielo pal={pal} id="ks" horizonte={SUELO} estrellas t={t} />
           </g>
         </g>
         <g transform={camT(cam, 0.45)}>
@@ -378,8 +378,19 @@ export const Escena: React.FC<{ e: EstadoS; cam: Cam; tu: React.ReactNode; calor
           {quema ? <Fuego x={1250} y={GR + 4} t={t} escala={0.8} semilla={21} /> : null}
           {quema ? <Fuego x={560} y={SUELO + 2} t={t + 9} escala={0.6} semilla={22} /> : null}
           {e.bocaFuego > 0 && ataque < 0.5 ? (
-            <g transform={`translate(${boca[0]},${boca[1]}) rotate(-80) scale(${0.25 + e.bocaFuego * 0.25})`}>
-              <Fuego x={0} y={0} t={t * 1.6} escala={1} semilla={44} n={5} />
+            <g transform={`translate(${boca[0]},${boca[1]}) rotate(${12 + Math.sin(t / 3) * 3})`}>
+              <ellipse cx={20} cy={0} rx={30 + 50 * e.bocaFuego} ry={20 + 30 * e.bocaFuego} fill="#FF7418" opacity={0.55} filter="url(#ks-bl)" />
+              {[0, 1, 2, 3].map((i) => {
+                const L = (40 + 70 * e.bocaFuego) * (0.7 + 0.3 * Math.sin(t * 0.9 + i * 1.7));
+                const a = (i - 1.5) * 9 + Math.sin(t * 0.7 + i) * 4;
+                return (
+                  <g key={i} transform={`rotate(${a})`}>
+                    <path d={`M-6,-${9 + i % 2 * 3} Q${L * 0.5},-14 ${L},0 Q${L * 0.5},14 -6,${9 + i % 2 * 3} Z`} fill="#FF5A14" opacity={0.92} />
+                    <path d={`M-4,-5 Q${L * 0.35},-7 ${L * 0.62},0 Q${L * 0.35},7 -4,5 Z`} fill="#FFD25A" />
+                  </g>
+                );
+              })}
+              <circle cx={0} cy={0} r={10} fill="#FFF4C8" opacity={0.9} />
             </g>
           ) : null}
           <HumoVol x={CAMION_X + 150} y={GR - 120} t={rel} t0={10} n={10} semilla={4} escala={1.1} />

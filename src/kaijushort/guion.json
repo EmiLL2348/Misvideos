@@ -9,10 +9,39 @@
   "salida": 0.15,
   "cuentaSeg": 4,
   "escenas": [
-    { "id": "g", "fase": "gancho", "min": 2.6, "titulo": "Gancho", "texto": "Va a lanzar fuego. Tienes cuatro segundos. ¿Dónde te escondes?" },
-    { "id": "op", "fase": "opciones", "min": 7, "titulo": "Opciones", "texto": "Uno, tras el camión. Dos, el contenedor. Tres, bajo el puente. Cuatro, sobre el puente. Escucha bien…" },
-    { "id": "c", "fase": "cuenta", "cuenta": true, "titulo": "Cuenta" },
-    { "id": "rv", "fase": "revela", "min": 10, "titulo": "Revelación", "texto": "El camión era inflamable. El contenedor se calienta como un horno. Encima del puente, el calor te alcanza. ¡El tres! Bajo el puente no llega el calor." },
-    { "id": "cta", "fase": "cta", "min": 6.2, "titulo": "Video completo", "texto": "Esa era la ronda tres. La ronda cinco engaña a casi todos. ¿Te atreves con las cinco?" }
+    {
+      "id": "g",
+      "fase": "gancho",
+      "min": 2.6,
+      "titulo": "Gancho",
+      "texto": "Solo un escondite te salva. Tienes cuatro segundos. ¿Cuál eliges?"
+    },
+    {
+      "id": "op",
+      "fase": "opciones",
+      "min": 7,
+      "titulo": "Opciones",
+      "texto": "Uno, tras el camión. Dos, el contenedor. Tres, bajo el puente. Cuatro, sobre el puente. Escucha bien…"
+    },
+    {
+      "id": "c",
+      "fase": "cuenta",
+      "cuenta": true,
+      "titulo": "Cuenta"
+    },
+    {
+      "id": "rv",
+      "fase": "revela",
+      "min": 10,
+      "titulo": "Revelación",
+      "texto": "El camión era inflamable. El contenedor se calienta como un horno. Encima del puente, el calor te alcanza. ¡El tres! Bajo el puente no llega el calor."
+    },
+    {
+      "id": "cta",
+      "fase": "cta",
+      "min": 6.2,
+      "titulo": "Video completo",
+      "texto": "Esa era la ronda tres. La ronda cinco engaña a casi todos. ¿Te atreves con las cinco?"
+    }
   ]
 }
