@@ -141,7 +141,7 @@ export const Gancho0: React.FC = () => {
             <span style={{ color: UI.oro, fontSize: 132 }}>AL KAIJU?</span>
           </div>
           <div style={{ marginTop: 18, fontFamily: F_ROTULO, fontWeight: 800, fontSize: 36, color: UI.blanco, background: "rgba(10,8,18,0.75)", padding: "6px 20px", borderRadius: 10, opacity: prog(f, IMPACTO + 50, 10) }}>
-            5 RONDAS · 5 OPCIONES · 5 SEGUNDOS
+            5 RONDAS · 5 SEGUNDOS · 1 SALIDA
           </div>
         </div>
       ) : null}

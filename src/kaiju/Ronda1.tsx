@@ -283,7 +283,6 @@ export const cfgR1: CfgRonda = {
   },
   sacudida: (e) => sacudidas(e.rel, [0], 26, 22),
   escena,
-  gancho: "La siguiente parece fácil. No lo es.",
   sonidos: (info) => (
     <>
       <Efecto archivo="rugido" en={6} vol={0.75} dur={130} />

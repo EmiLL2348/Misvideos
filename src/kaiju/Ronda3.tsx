@@ -125,7 +125,7 @@ const Cisterna: React.FC<{ rel: number; tu: React.ReactNode | null }> = ({ rel, 
 
 export const Ronda3: React.FC = () => {
   const r = useRonda(3);
-  const giroF = r.cue("opciones", "escucha");
+  const giroF = r.cue("opciones", "cinco"); // la alarma salta sin que nadie la mencione
   const cfg: CfgRonda = {
     ronda: 3,
     dificultad: "MEDIA",
@@ -135,8 +135,9 @@ export const Ronda3: React.FC = () => {
       { n: 3, etiqueta: "Bajo el puente", lugar: "Bajo el puente", motivo: "", palabra: "tres", pin: [720, 1000, 790, REPISA - 30], foco: [850, 820, 1.7], tu: [850, REPISA], pose: "cubrirse", celebra: 60 },
       { n: 4, etiqueta: "El contenedor", lugar: "El contenedor", motivo: "El metal se calienta: un horno", palabra: "contenedor", pin: [1860, 560, 1800, 690], foco: [1760, 760, 1.9], tu: [1700, SUELO + 66], pose: "cubrirse", mira: 1, disuelve: 10 },
       { n: 5, etiqueta: "Boca del metro", lugar: "La boca del metro", motivo: "La fachada de encima se derrumba", palabra: "metro", pin: [1430, 560, 1430, 690], foco: [1430, 820, 1.6], tu: [1440, SUELO + 150], pose: "cubrirse", disuelve: 10 },
+      { n: 6, etiqueta: "Sobre el puente", lugar: "Sobre el puente", motivo: "La ola de calor pasa por encima", palabra: "encima", pin: [600, 620, 770, SUELO - 70], foco: [820, 700, 1.8], tu: [800, SUELO], pose: "cubrirse", mira: -1, disuelve: 14 },
     ],
-    orden: [1, 2, 4, 5, 3],
+    orden: [1, 2, 4, 5, 6, 3],
     valida: 3,
     palabraValida: "tres",
     razon: "Siguió la alarma: bajo el tablero del puente no llega el calor.",
@@ -208,6 +209,7 @@ export const Ronda3: React.FC = () => {
           {Array.from({ length: 12 }).map((_, i) => (
             <line key={i} x1={CANAL0 + i * 36} y1={SUELO - 40} x2={CANAL0 + i * 36} y2={SUELO} stroke="#8A8EA0" strokeWidth={3} />
           ))}
+          {tuEn(6)}
           {/* boca del metro: escalera bajo la acera */}
           <rect x={1360} y={SUELO + 4} width={150} height={276} fill="#1A1614" />
           <path d={`M1370,${SUELO} L1500,${SUELO + 170} L1500,${SUELO + 190} L1370,${SUELO + 20} Z`} fill="#4A4E5A" />
@@ -261,7 +263,6 @@ export const Ronda3: React.FC = () => {
         </g>
       );
     },
-    gancho: "Si llevas tres de tres… la siguiente te va a engañar.",
     sonidos: (info) => (
       <>
         <Efecto archivo="noche" en={0} vol={0.25} dur={info.fin} />
@@ -279,7 +280,8 @@ export const Ronda3: React.FC = () => {
         <Efecto archivo="fuego" en={info.enRel(1, 4)} vol={0.5} />
         <Efecto archivo="vapor" en={info.enRel(2, 10)} vol={0.4} />
         <Efecto archivo="derrumbe" en={info.enRel(3, 10)} vol={0.6} />
-        <Efecto archivo="alivio" en={info.enRel(4, 60)} vol={0.35} />
+        <Efecto archivo="fuego" en={info.enRel(4, 14)} vol={0.45} />
+        <Efecto archivo="alivio" en={info.enRel(5, 60)} vol={0.35} />
       </>
     ),
   };

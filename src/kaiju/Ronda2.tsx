@@ -93,7 +93,7 @@ const Humo: React.FC<{ t: number; denso?: number }> = ({ t, denso = 1 }) => {
   );
 };
 
-const Cinta: React.FC<{ t: number; tu: React.ReactNode | null }> = ({ t, tu }) => {
+const Cinta: React.FC<{ t: number; tu: React.ReactNode | null; abierto: boolean }> = ({ t, tu, abierto }) => {
   const y = F0 - 46;
   return (
     <g>
@@ -118,11 +118,16 @@ const Cinta: React.FC<{ t: number; tu: React.ReactNode | null }> = ({ t, tu }) =
         EQUIPAJES
       </text>
       {tu}
-      {/* cortinas de goma: el aire de fuera las DOBLA hacia dentro (pista) */}
-      {Array.from({ length: 5 }).map((_, i) => {
-        const vaiven = 14 + Math.sin(t / 7 + i) * 6;
-        return <path key={i} d={`M${BX0 + 6 + i * 6},${y - 80} q${vaiven * 0.5},40 ${vaiven},86`} stroke="#1E1A1C" strokeWidth={7} fill="none" opacity={0.9} />;
-      })}
+      {/* cortinas de goma: tapan el hueco; antes de elegir apenas tiemblan (el aire solo se intuye) */}
+      {abierto
+        ? Array.from({ length: 5 }).map((_, i) => {
+            const vaiven = 14 + Math.sin(t / 7 + i) * 6;
+            return <path key={i} d={`M${BX0 + 6 + i * 6},${y - 80} q${vaiven * 0.5},40 ${vaiven},86`} stroke="#1E1A1C" strokeWidth={7} fill="none" opacity={0.9} />;
+          })
+        : Array.from({ length: 7 }).map((_, i) => {
+            const vaiven = 2.5 + Math.sin(t / 5 + i * 1.7) * 2;
+            return <path key={i} d={`M${BX0 - 14 + i * 7},${y - 82} q${vaiven * 0.4},44 ${vaiven},88`} stroke={i % 2 ? "#221C1E" : "#2C2528"} strokeWidth={9} fill="none" />;
+          })}
     </g>
   );
 };
@@ -340,7 +345,7 @@ export const Ronda2: React.FC = () => {
           {golpe > 0 ? <Escombros t={rel} t0={0} x={hx} y={hy} suelo={TECHO - 4} n={18} semilla={5} color="#8A8084" dispersion={180} tam={14} /> : null}
           {golpe > 0 ? <Polvo t={rel} t0={2} x={hx} y={TECHO - 20} ancho={260} n={10} semilla={5} color="#3A3036" dur={90} /> : null}
           {/* estructura */}
-          <Cinta t={t} tu={tuEn(5)} />
+          <Cinta t={t} tu={tuEn(5)} abierto={foco !== null} />
           <Ascensor e={e} tu={tuEn(1)} parpadeo={parpadeo} />
           <Escalera tu={tuEn(2)} />
           {/* el humo de la escalera (delante del tramo): espeso donde sube */}
@@ -371,14 +376,34 @@ export const Ronda2: React.FC = () => {
               <Humano x={1290} y={F1 - 2} escala={0.44} mira={-1} ropa={ropaGente[1]} accion="señalar" s={t + 9} gesto="sorpresa" />
             </g>
           ) : null}
-          {/* fuera: muelle de carga donde sale la cinta */}
+          {/* fuera: muelle de carga donde sale la cinta (solo se descubre en la revelación) */}
           <rect x={-200} y={F0} width={340} height={10} fill="#4A3C40" />
-          <rect x={10} y={F0 - 60} width={90} height={50} rx={6} fill="#5A5A64" />
-          {[24, 86].map((x) => (
-            <circle key={x} cx={x} cy={F0 - 8} r={9} fill="#1A1618" />
-          ))}
-          {/* papeles que el aire mete por la boca de la cinta (pista) */}
-          {Array.from({ length: 6 }).map((_, i) => {
+          {foco !== null ? (
+            <g>
+              <rect x={10} y={F0 - 60} width={90} height={50} rx={6} fill="#5A5A64" />
+              {[24, 86].map((x) => (
+                <circle key={x} cx={x} cy={F0 - 8} r={9} fill="#1A1618" />
+              ))}
+            </g>
+          ) : (
+            <g>
+              {/* antes de elegir: solo una corriente tenue que cruza la sala desde las cortinas */}
+              {Array.from({ length: 5 }).map((_, i) => {
+                const k = ((t / 70 + i / 5) % 1 + 1) % 1;
+                const x = BX0 + 20 + k * 380;
+                const y = F0 - 120 + i * 14 + Math.sin(k * 5 + i) * 6;
+                return <path key={i} d={`M${x},${y} q20,-5 44,0`} stroke="#F0E6E0" strokeWidth={2} fill="none" opacity={Math.sin(k * Math.PI) * 0.22} />;
+              })}
+              {Array.from({ length: 2 }).map((_, i) => {
+                const k = ((t / 90 + i / 2) % 1 + 1) % 1;
+                const x = BX0 + 30 + k * 300;
+                const y = F0 - 70 - Math.sin(k * 6 + i) * 14 - k * 20;
+                return <rect key={i} x={x} y={y} width={9} height={7} fill="#E8E0D0" opacity={Math.sin(k * Math.PI) * 0.6} transform={`rotate(${k * 200 + i * 60} ${x + 4} ${y + 3})`} />;
+              })}
+            </g>
+          )}
+          {/* revelación: los papeles que el aire mete por la boca de la cinta */}
+          {foco !== null && Array.from({ length: 6 }).map((_, i) => {
             const k = ((t / 50 + i / 6) % 1 + 1) % 1;
             const x = 40 + k * 420;
             const y = F0 - 90 - Math.sin(k * 6 + i) * 20 - k * 30;
@@ -392,7 +417,6 @@ export const Ronda2: React.FC = () => {
         </g>
       );
     },
-    gancho: "Recuerda lo que hizo con el helicóptero.",
     sonidos: (info) => (
       <>
         <Efecto archivo="alarma-interior" en={0} vol={0.2} dur={info.fin} />

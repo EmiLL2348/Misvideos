@@ -282,7 +282,6 @@ export const cfgR4: CfgRonda = {
     );
   },
   encima: (e) => <Lluvia t={e.f} n={50} ang={14} opacidad={0.4} semilla={9} />,
-  gancho: "Última ronda. Vas a necesitar todo lo que viste.",
   sonidos: (info) => (
     <>
       <Efecto archivo="lluvia" en={0} vol={0.4} dur={info.fin} />

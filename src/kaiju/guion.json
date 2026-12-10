@@ -20,9 +20,9 @@
       "id": "r1b",
       "ronda": 1,
       "fase": "opciones",
-      "min": 14,
+      "min": 17,
       "titulo": "R1 · opciones",
-      "texto": "Ronda uno. Va a pisar esta avenida. Uno, la parada del bus. Dos, la mediana. Tres, el portal de piedra. Cuatro, dentro del coche. Cinco, correr hacia delante. Mira la sombra: no dónde está… sino hacia dónde va. Casi todos eligen el portal. ¿Tú también? ¡Elige!"
+      "texto": "Ronda uno. Va a pisar esta avenida. Uno, la parada del bus. Dos, la mediana. Tres, el portal de piedra. Cuatro, dentro del coche. Cinco, correr hacia delante. Casi todos eligen el portal. ¿Tú también? ¡Elige!"
     },
     {
       "id": "c1",
@@ -35,25 +35,25 @@
       "id": "r1c",
       "ronda": 1,
       "fase": "revela",
-      "min": 16,
+      "min": 19,
       "titulo": "R1 · resultado",
-      "texto": "El portal de piedra: la sombra terminó justo encima. El coche, aplastado. Correr hacia delante te lleva a donde pisa. Y la parada… el golpe revienta todo el cristal. ¡El dos! La mediana. ¿La viste? La sombra se iba hacia el portal desde el principio. Sobrevives."
+      "texto": "El portal: justo debajo. El coche, aplastado. Correr hacia delante… directo al pie. La parada: cristal por todas partes. ¡El dos! La mediana. Sobrevives."
     },
     {
       "id": "r1d",
       "ronda": 1,
       "fase": "enlace",
-      "min": 4.5,
+      "min": 3,
       "titulo": "R1 · enlace",
-      "texto": "Si elegiste el portal… lo siento. La siguiente parece fácil. No lo es."
+      "texto": "Vamos con la siguiente."
     },
     {
       "id": "r2b",
       "ronda": 2,
       "fase": "opciones",
-      "min": 14,
+      "min": 17,
       "titulo": "R2 · opciones",
-      "texto": "Ronda dos. La terminal. Todo tiembla. Uno, el ascensor. Dos, la escalera. Tres, la azotea, donde espera un helicóptero. Cuatro, la cafetería. Cinco, la cinta de equipajes. Esta vez no te lo voy a poner fácil. Mira el humo… ¿adónde lo lleva el aire? ¡Elige!"
+      "texto": "Ronda dos. La terminal. Todo tiembla. Uno, el ascensor. Dos, la escalera. Tres, la azotea, donde espera un helicóptero. Cuatro, la cafetería. Cinco, la cinta de equipajes. ¡Elige!"
     },
     {
       "id": "c2",
@@ -66,25 +66,25 @@
       "id": "r2c",
       "ronda": 2,
       "fase": "revela",
-      "min": 17,
+      "min": 19,
       "titulo": "R2 · resultado",
-      "texto": "El ascensor se queda a oscuras. La escalera: el humo sube justo por ahí. La cafetería: ese techo ya estaba agrietado. Y el helicóptero… su ruido lo atrajo. Manotazo. ¡El cinco! La cinta de equipajes. ¿Viste las cortinas? El aire entraba por ahí: lleva afuera. Sobrevives."
+      "texto": "El ascensor se queda a oscuras. La escalera se llena de humo. La cafetería se viene abajo. Y el helicóptero… manotazo. ¡El cinco! La cinta de equipajes. Sobrevives."
     },
     {
       "id": "r2d",
       "ronda": 2,
       "fase": "enlace",
-      "min": 4,
+      "min": 2.5,
       "titulo": "R2 · enlace",
-      "texto": "Si llevas dos de dos, cuidado. Y recuerda lo que hizo con el helicóptero."
+      "texto": "Seguimos."
     },
     {
       "id": "r3b",
       "ronda": 3,
       "fase": "opciones",
-      "min": 15,
+      "min": 18,
       "titulo": "R3 · opciones",
-      "texto": "Ronda tres. Noche. Su espalda brilla: va a atacar. Ahora mira hacia el puente. Uno, tras el camión. Dos, el callejón. Tres, bajo el puente. Cuatro, el contenedor. Cinco, la boca del metro. Escucha bien… La mayoría huye al callejón, lejos de su mirada. ¿Tú también? ¡Elige!"
+      "texto": "Ronda tres. Noche. Su espalda empieza a brillar. Uno, tras el camión. Dos, el callejón. Tres, bajo el puente. Cuatro, el contenedor. Cinco, la boca del metro. Seis, sobre el puente. Casi todos corren al callejón. ¿Tú también? ¡Elige!"
     },
     {
       "id": "c3",
@@ -97,25 +97,25 @@
       "id": "r3c",
       "ronda": 3,
       "fase": "revela",
-      "min": 16,
+      "min": 21,
       "titulo": "R3 · resultado",
-      "texto": "Ahí está el giro: se volvió hacia la alarma. El camión era inflamable: explota. El callejón, justo donde sonaba: fuego. El contenedor: un horno. El metro: se le cae la fachada encima. ¡El tres! Bajo el puente, donde miraba al principio. ¿Lo escuchaste? Sigue el ruido. Sobrevives."
+      "texto": "Se giró hacia la alarma. El camión explota. El callejón arde. El contenedor, un horno. El metro: la fachada se viene abajo. Encima del puente, el calor te alcanza. ¡El tres! Bajo el puente. Sobrevives."
     },
     {
       "id": "r3d",
       "ronda": 3,
       "fase": "enlace",
-      "min": 3.5,
+      "min": 2.5,
       "titulo": "R3 · enlace",
-      "texto": "Si llevas tres de tres… la siguiente te va a engañar."
+      "texto": "Ahora, con tormenta."
     },
     {
       "id": "r4b",
       "ronda": 4,
       "fase": "opciones",
-      "min": 14,
+      "min": 17,
       "titulo": "R4 · opciones",
-      "texto": "Ronda cuatro. Tormenta. Su cola barre la avenida. Uno, detrás de la estatua. Dos, dentro del coche. Tres, tras el muro bajo. Cuatro, bajo la marquesina. Cinco, tirarte al suelo. Fíjate en las paredes… ahí está todo. ¿Ya lo tienes? ¡Elige!"
+      "texto": "Ronda cuatro. Tormenta. Su cola barre la avenida. Uno, detrás de la estatua. Dos, dentro del coche. Tres, tras el muro bajo. Cuatro, bajo la marquesina. Cinco, tirarte al suelo. ¿Ya lo tienes? ¡Elige!"
     },
     {
       "id": "c4",
@@ -128,25 +128,25 @@
       "id": "r4c",
       "ronda": 4,
       "fase": "revela",
-      "min": 17,
+      "min": 19,
       "titulo": "R4 · resultado",
-      "texto": "La estatua sale volando. El coche: su techo quedaba por encima de la marca. El muro pierde justo la parte de arriba. La marquesina se queda sin patas. ¡El cinco! Al suelo. ¿Viste la raya en las paredes? Es la altura de la cola: lo que queda debajo se salva. Sobrevives."
+      "texto": "La estatua sale volando. El coche pierde el techo. El muro, la parte de arriba. La marquesina se queda sin patas. ¡El cinco! Al suelo. Sobrevives."
     },
     {
       "id": "r4d",
       "ronda": 4,
       "fase": "enlace",
-      "min": 3.5,
+      "min": 2.5,
       "titulo": "R4 · enlace",
-      "texto": "Última ronda. Vas a necesitar todo lo que viste."
+      "texto": "Última ronda."
     },
     {
       "id": "r5b",
       "ronda": 5,
       "fase": "opciones",
-      "min": 15,
+      "min": 17,
       "titulo": "R5 · opciones",
-      "texto": "Ronda cinco. El puerto, al amanecer. En la colina suena la sirena de evacuación. Y el agua… está subiendo. Uno, la lancha. Dos, el metro. Tres, la rampa a la colina. Cuatro, quedarte en el muelle. Cinco, el barco de carga. Aquí no basta con mirar: tienes que recordar. ¡Elige!"
+      "texto": "Ronda cinco. El puerto, al amanecer. En la colina suena la sirena. Y el agua sube. Uno, la lancha. Dos, el metro. Tres, la rampa a la colina. Cuatro, quedarte en el muelle. Cinco, el barco de carga. ¡Elige!"
     },
     {
       "id": "c5",
@@ -159,17 +159,17 @@
       "id": "r5c",
       "ronda": 5,
       "fase": "revela",
-      "min": 18,
+      "min": 19,
       "titulo": "R5 · resultado",
-      "texto": "La lancha arranca… y el ruido lo atrae. El metro: el agua que sube entra por las rejillas. La rampa va hacia la sirena: justo a donde él va. El barco ya se inclinaba: la ola lo vuelca. ¡El cuatro! El muelle, quieto y en silencio. Como el helicóptero y la alarma: sigue el ruido. Y la marca del muro: el agua nunca pasa de ahí. Sobrevives."
+      "texto": "La lancha arranca… y el ruido lo atrae. El metro se inunda. La rampa va justo a donde él va. El barco vuelca. ¡El cuatro! El muelle, quieto y en silencio. Sobrevives."
     },
     {
       "id": "r5d",
       "ronda": 5,
       "fase": "enlace",
-      "min": 3.5,
+      "min": 3,
       "titulo": "R5 · enlace",
-      "texto": "Llegaste al final. Ahora cuenta tus aciertos."
+      "texto": "Se acabó. Cuenta tus aciertos."
     },
     {
       "id": "fin",

@@ -29,7 +29,7 @@ export const Efecto: React.FC<{ archivo: string; en: number; vol?: number; dur?:
 };
 
 const MX = 96;
-export const COLOR_OP = ["#E8553E", "#2E8BE6", "#E2B11E", "#2FB37A", "#A25BE0"];
+export const COLOR_OP = ["#E8553E", "#2E8BE6", "#E2B11E", "#2FB37A", "#A25BE0", "#E0559A"];
 
 export const Indicador: React.FC<{ ronda: number; dificultad: string }> = ({ ronda, dificultad }) => {
   const col = dificultad === "FÁCIL" ? UI.verde : dificultad === "MEDIA" ? UI.oro : UI.rojo;
@@ -115,7 +115,7 @@ export const Aciertos: React.FC<{ hechos: number; suma?: { en: number; n: number
 export type Opcion = { n: number; etiqueta: string };
 
 /**
- * Cinco tarjetas fijas. Cada una aparece cuando la voz dice su número; durante
+ * Tarjetas fijas (cinco o seis). Cada una aparece cuando la voz dice su número; durante
  * la revelación se marca ✗ (con texto) cuando llega su turno y la válida ✓.
  */
 export const Tarjetas: React.FC<{ opciones: Opcion[]; aparece: number[]; marcas: Record<number, number>; valida: number; sale: number }> = ({ opciones, aparece, marcas, valida, sale }) => {
@@ -123,7 +123,8 @@ export const Tarjetas: React.FC<{ opciones: Opcion[]; aparece: number[]; marcas:
   const fuera = prog(f, sale, 14);
   if (f < aparece[0] - 2 || fuera >= 1) return null;
   const gap = 16;
-  const ancho = (1920 - 2 * MX - 4 * gap) / 5;
+  const N = opciones.length;
+  const ancho = (1920 - 2 * MX - (N - 1) * gap) / N;
   return (
     <div style={{ position: "absolute", left: MX, top: 70, display: "flex", gap, zIndex: 40, transform: `translateY(${-fuera * 220}px)` }}>
       {opciones.map((o, i) => {
@@ -155,8 +156,8 @@ export const Tarjetas: React.FC<{ opciones: Opcion[]; aparece: number[]; marcas:
           >
             <div
               style={{
-                width: 66,
-                height: 66,
+                width: N > 5 ? 56 : 66,
+                height: N > 5 ? 56 : 66,
                 flex: "none",
                 borderRadius: 33,
                 background: COLOR_OP[i],
@@ -174,7 +175,7 @@ export const Tarjetas: React.FC<{ opciones: Opcion[]; aparece: number[]; marcas:
             >
               {o.n}
             </div>
-            <div style={{ fontFamily: F_ROTULO, fontWeight: 900, fontSize: o.etiqueta.length > 18 ? 23 : 27, lineHeight: 1.05, color: UI.blanco, textTransform: "uppercase", textDecoration: marcado && !ok ? "line-through" : undefined, textDecorationThickness: 3 }}>
+            <div style={{ fontFamily: F_ROTULO, fontWeight: 900, fontSize: N > 5 ? 22 : o.etiqueta.length > 18 ? 23 : 27, lineHeight: 1.05, color: UI.blanco, textTransform: "uppercase", textDecoration: marcado && !ok ? "line-through" : undefined, textDecorationThickness: 3 }}>
               {o.etiqueta}
             </div>
             {m > 0 ? (

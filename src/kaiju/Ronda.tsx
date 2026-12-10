@@ -111,7 +111,7 @@ export const RondaBase: React.FC<{ cfg: CfgRonda }> = ({ cfg }) => {
   const lead = cfg.lead ?? 36;
   const vel = cfg.vel ?? 0.45;
   const ops = cfg.opciones;
-  const NUM = ["uno", "dos", "tres", "cuatro", "cinco"];
+  const NUM = ["uno", "dos", "tres", "cuatro", "cinco", "seis"];
   // "Ronda dos. … Dos, el puente": el número de la ronda aparece antes que la opción
   const aparece = ops.map((o) => r.cue("opciones", NUM[o.n - 1], o.n === cfg.ronda ? 2 : 1));
   // ventanas de repetición
