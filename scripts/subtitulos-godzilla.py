@@ -42,8 +42,9 @@ lineas_md += ["| Tramo | Inicio | Fin voz | Texto (se narra) |", "|---|---|---|-
 frases = []
 for e in guion["escenas"]:
     if e.get("cuenta"):
-        lineas_md.append(f"| {e['id']} | {tc(cursor / FPS, False)} | — | *(cuenta regresiva de 5 s, sin narración: 5-4-3-2-1)* |")
-        cursor += 5 * FPS
+        cs = guion.get("cuentaSeg", 5)
+        lineas_md.append(f"| {e['id']} | {tc(cursor / FPS, False)} | — | *(cuenta regresiva de {cs} s, sin narración)* |")
+        cursor += round(cs * FPS)
         continue
     toks = e["texto"].split()
     v = voz["escenas"].get(e["id"]) if voz else None

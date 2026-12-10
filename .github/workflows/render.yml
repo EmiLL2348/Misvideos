@@ -71,6 +71,18 @@ jobs:
             entrega: kaiju
             lufs: -16
             timeout: 120
+          - id: KaijuShort
+            output: donde-te-escondes-del-fuego.mp4
+            artifact: donde-te-escondes-del-fuego
+            guion: src/kaijushort/guion.json
+            manifiesto: public/audio/kaijushort/voz.json
+            # Short vertical 1080×1920: H.264 CRF 17, AAC 320k, voz a −14 LUFS
+            flags: --crf=17 --x264-preset=slow --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=320k --concurrency=4
+            pistas: true
+            entrega: kaijushort
+            lufs: -14
+            abitrate: 320k
+            timeout: 90
           - id: DowneyShort
             output: downey-short-vertical.mp4
             artifact: downey-short-vertical
@@ -142,7 +154,7 @@ jobs:
           d=out/${{ matrix.entrega }}
           mkdir -p "$d"
           # sonoridad integrada y limitador: pico real ≤ −1 dBTP
-          ffmpeg -y -loglevel error -i "$f" -c:v copy -af "loudnorm=I=${{ matrix.lufs }}:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false" -c:a aac -b:a 256k -ar 48000 out/norm.mp4
+          ffmpeg -y -loglevel error -i "$f" -c:v copy -af "loudnorm=I=${{ matrix.lufs }}:TP=-1.5:LRA=11,alimiter=limit=0.84:level=false" -c:a aac -b:a ${{ matrix.abitrate || '256k' }} -ar 48000 out/norm.mp4
           mv out/norm.mp4 "$f"
           python scripts/subtitulos-godzilla.py ${{ matrix.guion }} "$d"
           cp "$f" "$d/"
