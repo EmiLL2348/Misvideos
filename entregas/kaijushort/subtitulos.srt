@@ -1,0 +1,63 @@
+1
+00:00:00,139 --> 00:00:01,257
+Va a lanzar fuego.
+
+2
+00:00:01,720 --> 00:00:02,975
+Tienes cuatro segundos.
+
+3
+00:00:03,448 --> 00:00:04,498
+¿Dónde te escondes?
+
+4
+00:00:05,339 --> 00:00:06,730
+Uno, tras el camión.
+
+5
+00:00:07,193 --> 00:00:08,643
+Dos, el contenedor.
+
+6
+00:00:09,127 --> 00:00:10,489
+Tres, bajo el puente.
+
+7
+00:00:10,963 --> 00:00:12,335
+Cuatro, sobre el puente.
+
+8
+00:00:12,809 --> 00:00:13,653
+Escucha bien…
+
+9
+00:00:18,506 --> 00:00:19,771
+El camión era inflamable.
+
+10
+00:00:20,233 --> 00:00:22,172
+El contenedor se calienta como un horno.
+
+11
+00:00:22,646 --> 00:00:24,750
+Encima del puente, el calor te alcanza.
+
+12
+00:00:25,224 --> 00:00:26,000
+¡El tres!
+
+13
+00:00:26,483 --> 00:00:28,021
+Bajo el puente no llega el calor.
+
+14
+00:00:28,839 --> 00:00:30,260
+Esa era la ronda tres.
+
+15
+00:00:30,732 --> 00:00:32,700
+La ronda cinco engaña a casi todos.
+
+16
+00:00:33,174 --> 00:00:34,380
+¿Te atreves con las cinco?
