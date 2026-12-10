@@ -11,8 +11,8 @@
  */
 import React from "react";
 import { AbsoluteFill, useCurrentFrame } from "remotion";
-import { Avatar, Expr, marchaAv } from "../godzilla/Avatares";
 import { Disolver } from "../godzilla/Ronda1";
+import { Accion, Gesto, Humano, ROPA_TU } from "./Gente";
 import { interp, lerp, suave } from "./estilo";
 import { Aciertos, CamaraLenta, Cuenta, Efecto, Gancho, Indicador, MarcaTu, Opcion, Pin, Sobrevives, Tarjetas, Veredicto } from "./Hud";
 import { useRonda } from "./tiempo";
@@ -37,9 +37,12 @@ export type OpcionR = Opcion & {
   foco: [number, number, number]; // cámara de la repetición: cx, cy, zoom
   tu: [number, number]; // dónde está el protagonista en esa opción (pies)
   disuelve?: number; // rel en que la simulación se disuelve (opción equivocada)
-  agachado?: number;
+  pose?: Accion; // postura del protagonista en esa opción
+  mov?: (rel: number) => { x: number; y: number; accion?: Accion; s?: number; mira?: number }; // si se desplaza
+  celebra?: number; // rel a partir del cual celebra (opción válida)
   mira?: number;
   marca?: [number, number]; // dónde dibujar la marca TÚ si difiere de `tu`
+  ver?: [number, number, number]; // cámara al presentar la opción (por defecto `foco`)
 };
 
 export type Camara = { cx: number; cy: number; z: number };
@@ -57,7 +60,7 @@ export type CfgRonda = {
   lead?: number; // fotogramas antes del momento clave al empezar cada repetición
   vel?: number; // velocidad de la repetición (cámara lenta)
   escalaTu?: number;
-  inicioTu: (e: Estado) => { x: number; y: number; mira: number; s: number; correr: boolean; vista: "frente" | "perfil" };
+  inicioTu: (e: Estado) => { x: number; y: number; mira: number; s: number; accion: Accion; gesto?: Gesto };
   camara: (e: Estado) => Camara;
   sacudida?: (e: Estado) => { x: number; y: number };
   escena: (e: Estado, tu: React.ReactNode) => React.ReactNode;
@@ -80,23 +83,20 @@ const clampCam = (c: Camara): Camara => {
   return { z, cx: Math.min(1920 - hx + 200, Math.max(hx - 200, c.cx)), cy: Math.min(1080 - hy + 60, Math.max(hy - 120, c.cy)) };
 };
 
-/** Protagonista: avatar 1 con expresión; en la opción equivocada se disuelve (simulación) justo antes del golpe. */
-export const Tu: React.FC<{ e: Estado; x: number; y: number; escala: number; ok: boolean; mira?: number; vista?: "frente" | "perfil"; s?: number; correr?: boolean; disuelve?: number; agachado?: number }> = ({
+/** Protagonista (TÚ): ropa turquesa propia y aro dorado; en la opción equivocada se disuelve (simulación) justo antes del golpe. */
+export const Tu: React.FC<{ e: Estado; x: number; y: number; escala: number; ok: boolean; mira?: number; accion: Accion; s?: number; gesto?: Gesto; disuelve?: number }> = ({
   e,
   x,
   y,
   escala,
   ok,
   mira = 1,
-  vista = "frente",
+  accion,
   s = 0,
-  correr = false,
+  gesto = "miedo",
   disuelve = -6,
-  agachado = 0,
 }) => {
-  const expr: Expr = ok && e.rel > 20 ? "alivio" : e.foco === null ? "alerta" : "decidido";
-  const pose = vista === "perfil" ? marchaAv(s, { correr }) : { agachado };
-  const av = <Avatar id={1} x={x} y={y} escala={escala} vista={vista} mira={mira} expr={expr} pose={pose} />;
+  const av = <Humano x={x} y={y} escala={escala} mira={mira} ropa={ROPA_TU} accion={accion} s={s} gesto={gesto} tu />;
   if (ok || e.foco === null) return av;
   return (
     <Disolver t={e.rel} t0={disuelve} x={x} y={y} alto={180 * escala}>
@@ -152,8 +152,30 @@ export const RondaBase: React.FC<{ cfg: CfgRonda }> = ({ cfg }) => {
   const enRel = (k: number, rel: number) => Math.round(ventanas[k].desde + (rel + lead) / ventanas[k].vel);
   const info: InfoRonda = { ...r, ventanas, clave, relDe, enRel };
 
-  // cámara
+  // cámara: al nombrar cada opción, acercamiento de ~1,3 s a ese objeto; luego plano general
   let cam = cfg.camara(e);
+  if (fase === "opc" || fase === "cuenta") {
+    const general = cam;
+    const keys: { f: number; c: Camara }[] = [{ f: aparece[0] - 10, c: general }];
+    ops.forEach((o, i) => {
+      const v = o.ver ?? o.foco;
+      const c = clampCam({ cx: v[0], cy: v[1], z: v[2] });
+      const a = aparece[i];
+      const sig = i < ops.length - 1 ? aparece[i + 1] : a + 52;
+      const fin = Math.max(a + 24, Math.min(a + 46, sig - 8));
+      keys.push({ f: a + 6, c }, { f: fin, c });
+      if (i < ops.length - 1 && sig - fin > 26) keys.push({ f: fin + 14, c: general });
+    });
+    keys.push({ f: keys[keys.length - 1].f + 16, c: general });
+    for (let k = 0; k < keys.length - 1; k++) {
+      const A = keys[k];
+      const B = keys[k + 1];
+      if (f >= A.f && f < B.f) {
+        const p = suave(f, A.f, B.f);
+        cam = { cx: lerp(A.c.cx, B.c.cx, p), cy: lerp(A.c.cy, B.c.cy, p), z: lerp(A.c.z, B.c.z, p) };
+      }
+    }
+  }
   if (fase === "rev" || fase === "enl") {
     const v = ventanas[ventana];
     const objetivo = (n: number): Camara => {
@@ -170,21 +192,30 @@ export const RondaBase: React.FC<{ cfg: CfgRonda }> = ({ cfg }) => {
       cam = { cx: lerp(cam.cx, general.cx, q), cy: lerp(cam.cy, general.cy, q), z: lerp(cam.z, general.z, q) };
     }
   }
+  // vaivén suave de cámara en mano (nunca estática)
+  cam = { cx: cam.cx + Math.sin(f / 53) * 7 + Math.sin(f / 23) * 2, cy: cam.cy + Math.cos(f / 61) * 5, z: cam.z * (1 + Math.sin(f / 97) * 0.006) };
   const sh = cfg.sacudida ? cfg.sacudida(e) : { x: 0, y: 0 };
   const T = `translate(${(960 + sh.x).toFixed(1)},${(540 + sh.y).toFixed(1)}) scale(${cam.z.toFixed(4)}) translate(${(-cam.cx).toFixed(1)},${(-cam.cy).toFixed(1)})`;
 
   // protagonista
-  const esc = cfg.escalaTu ?? 0.36;
+  const esc = cfg.escalaTu ?? 0.42;
   let tu: React.ReactNode;
   let posTu: [number, number];
   if (foco === null) {
     const i = cfg.inicioTu(e);
     posTu = [i.x, i.y];
-    tu = <Tu e={e} x={i.x} y={i.y} escala={esc} ok mira={i.mira} vista={i.vista} s={i.s} correr={i.correr} />;
+    tu = <Tu e={e} x={i.x} y={i.y} escala={esc} ok mira={i.mira} accion={i.accion} s={i.s} gesto={i.gesto ?? (fase === "cuenta" ? "miedo" : "alerta")} />;
   } else {
     const o = ops[foco - 1];
-    posTu = o.marca ?? o.tu;
-    tu = <Tu e={e} x={o.tu[0]} y={o.tu[1]} escala={esc} ok={foco === cfg.valida} mira={o.mira ?? (o.tu[0] > 960 ? -1 : 1)} disuelve={o.disuelve} agachado={o.agachado} />;
+    const ok = foco === cfg.valida;
+    const m = o.mov ? o.mov(e.rel) : null;
+    const x = m ? m.x : o.tu[0];
+    const y = m ? m.y : o.tu[1];
+    posTu = m ? [x, y] : o.marca ?? o.tu;
+    const celebra = ok && e.rel > (o.celebra ?? 34);
+    const accion: Accion = celebra ? "celebrar" : m?.accion ?? o.pose ?? "agachado";
+    const gesto: Gesto = celebra ? "alivio" : e.rel < -30 ? "alerta" : "miedo";
+    tu = <Tu e={e} x={x} y={y} escala={esc} ok={ok} mira={m?.mira ?? o.mira ?? (x > 960 ? -1 : 1)} accion={accion} s={m?.s ?? e.t} gesto={gesto} disuelve={o.disuelve} />;
   }
 
   const marcas: Record<number, number> = {};
@@ -200,7 +231,7 @@ export const RondaBase: React.FC<{ cfg: CfgRonda }> = ({ cfg }) => {
           {ops.map((o, i) => (
             <Pin key={o.n} n={o.n} idx={i} x={o.pin[0]} y={o.pin[1]} px={o.pin[2]} py={o.pin[3]} f={f} aparece={aparece[i]} marca={marcas[o.n]} valida={cfg.valida} zoom={cam.z} />
           ))}
-          {foco === null || foco === cfg.valida || e.rel < -8 ? <MarcaTu x={posTu[0]} y={posTu[1] - 180 * esc - 8} f={f} zoom={cam.z} /> : null}
+          {foco === null || foco === cfg.valida || e.rel < -8 ? <MarcaTu x={posTu[0]} y={posTu[1] - 190 * esc - 10} f={f} zoom={cam.z} /> : null}
         </g>
         {cfg.encima ? cfg.encima(e) : null}
       </svg>
