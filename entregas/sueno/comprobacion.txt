@@ -6,14 +6,14 @@ width=1920
 height=1080
 display_aspect_ratio=16:9
 r_frame_rate=30/1
-bit_rate=1897042
+bit_rate=1897481
 codec_name=aac
 profile=LC
 codec_type=audio
 r_frame_rate=0/0
-bit_rate=250893
+bit_rate=250702
 duration=208.900000
-size=56294362
+size=56300845
 # Sonoridad final
     Threshold: -26.8 LUFS
 
@@ -24,6 +24,6 @@ size=56294362
     LRA high:  -15.0 LUFS
 
   True peak:
-    Peak:       -1.5 dBFS
-[out#0/null @ 0x5f7cbb1e6080] video:2545KiB audio:39152KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
-frame= 6264 fps=612 q=-0.0 Lsize=N/A time=00:03:28.80 bitrate=N/A speed=20.4x elapsed=0:00:10.23    
+    Peak:       -1.4 dBFS
+[out#0/null @ 0x6298aacb4080] video:2545KiB audio:39152KiB subtitle:0KiB other streams:0KiB global headers:0KiB muxing overhead: unknown
+frame= 6264 fps=818 q=-0.0 Lsize=N/A time=00:03:28.80 bitrate=N/A speed=27.3x elapsed=0:00:07.65    
