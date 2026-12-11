@@ -71,6 +71,17 @@ jobs:
             entrega: kaiju
             lufs: -16
             timeout: 120
+          - id: Sueno
+            output: que-pasaria-si-dejaras-de-dormir.mp4
+            artifact: que-pasaria-si-dejaras-de-dormir
+            guion: src/sueno/guion.json
+            manifiesto: public/audio/sueno/voz.json
+            # 1920×1080 · H.264 CRF 17, AAC 256k, voz a −16 LUFS, pistas separadas
+            flags: --crf=17 --x264-preset=slow --pixel-format=yuv420p --audio-codec=aac --audio-bitrate=256k --concurrency=4
+            pistas: true
+            entrega: sueno
+            lufs: -16
+            timeout: 150
           - id: KaijuShort
             output: donde-te-escondes-del-fuego.mp4
             artifact: donde-te-escondes-del-fuego

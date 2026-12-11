@@ -13,6 +13,9 @@ import { KaijuProps, KaijuVideo, metadatosKaiju } from "./kaiju/KaijuVideo";
 import { calcularTiempo as tiempoKaiju } from "./kaiju/tiempo";
 import { KaijuShort, KaijuShortProps, metadatosKaijuShort } from "./kaijushort/KaijuShort";
 import { calcularTiempoS } from "./kaijushort/tiempo";
+import { SuenoModelos } from "./sueno/Modelos";
+import { SuenoProps, SuenoVideo, metadatosSueno } from "./sueno/SuenoVideo";
+import { calcularTiempoZ } from "./sueno/tiempo";
 import { Stallone, StalloneProps, metadatosStallone, timelineStallone } from "./stallone/Stallone";
 
 export const RemotionRoot: React.FC = () => {
@@ -110,6 +113,17 @@ export const RemotionRoot: React.FC = () => {
       />
       <Composition id="KaijuModelSheet" component={KaijuModelSheet} durationInFrames={90} fps={30} width={1920} height={1080} />
       <Composition id="GodzillaModelSheet" component={ModelSheet} durationInFrames={90} fps={30} width={1920} height={1080} />
+      <Composition
+        id="Sueno"
+        component={SuenoVideo}
+        durationInFrames={calcularTiempoZ(null).totalF}
+        fps={30}
+        width={1920}
+        height={1080}
+        defaultProps={{ manifiesto: null, subtitulos: true, pista: "mezcla" } satisfies SuenoProps}
+        calculateMetadata={metadatosSueno}
+      />
+      <Composition id="SuenoModelos" component={SuenoModelos} durationInFrames={120} fps={30} width={1920} height={1080} />
     </>
   );
 };
