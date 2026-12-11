@@ -59,7 +59,7 @@ export const Noche: React.FC<{ t: TiempoZ }> = ({ t }) => {
       {/* título */}
       {titulo ? (
         <div style={{ position: "absolute", left: 0, right: 0, top: 150, display: "flex", justifyContent: "center", opacity: 1 - prog(f, cOjo, 6) }}>
-          <div style={{ transform: `scale(${eT}) rotate(${(1 - eT) * -6}deg)`, textAlign: "center", fontFamily: F_ROTULO, fontWeight: 900, lineHeight: 1.0 }}>
+          <div style={{ transform: `scale(${eT}) rotate(${(1 - eT) * -6}deg)`, textAlign: "center", fontFamily: F_ROTULO, fontWeight: 900, lineHeight: 1.0, padding: "22px 54px 30px", borderRadius: 40, background: "rgba(22,16,44,0.86)", border: "6px solid #FFD27A", boxShadow: "0 14px 40px rgba(0,0,0,0.4)" }}>
             <div style={{ fontSize: 58, color: "#FFD27A", textShadow: sombra, letterSpacing: 2 }}>¿QUÉ PASARÍA SI</div>
             <div style={{ fontSize: 112, color: "#FFF8EE", textShadow: sombra }}>DEJARAS DE DORMIR?</div>
           </div>
